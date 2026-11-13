@@ -33,7 +33,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 40px;
+  padding: 16px 40px;
 }
 
 .logo img {
@@ -4841,3 +4841,262 @@ REDUCED MOTION
     color: #777777 !important;
 }
 
+
+/* =========================================================
+   SPTRDITZ — MOBILE NAVIGATION
+========================================================= */
+
+.mobile-menu-toggle {
+    display: none;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: transparent;
+    cursor: pointer;
+    z-index: 1002;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 1px;
+    background: #ffffff;
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.mobile-menu-toggle.is-active span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.mobile-menu-toggle.is-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.is-active span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+
+/* MOBILE NAVIGATION PANEL */
+
+.mobile-navigation {
+    display: none;
+}
+
+
+/* MOBILE BREAKPOINT */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+        z-index: 1000;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .mobile-navigation:not([hidden]) {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 28px 24px 32px;
+        background: #090909;
+        border-top: 1px solid rgba(255, 255, 255, 0.10);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+        flex-direction: column;
+        gap: 0;
+        z-index: 1001;
+    }
+
+    .mobile-navigation > a {
+        display: block;
+        padding: 16px 0;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-navigation > a[aria-current="page"] {
+        color: #bdbdbd;
+    }
+
+    .mobile-navigation-actions {
+        display: flex;
+        gap: 28px;
+        padding-top: 22px;
+    }
+
+    .mobile-navigation-actions a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+    }
+}
+
+
+/* HIDE MOBILE BUTTON ON DESKTOP */
+
+@media (min-width: 769px) {
+
+    .mobile-menu-toggle,
+    .mobile-navigation {
+        display: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   SPTRDITZ — PREMIUM STICKY MOBILE NAVBAR
+========================================================= */
+
+@media (max-width: 768px) {
+
+    /* STICKY NAVBAR */
+
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(9, 9, 9, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
+
+    /* PREMIUM HAMBURGER BUTTON */
+
+    .mobile-menu-toggle {
+        width: 44px;
+        height: 44px;
+        padding: 10px;
+
+        border: none;
+        outline: none;
+        border-radius: 0;
+        background: transparent;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+
+        cursor: pointer;
+        box-shadow: none;
+    }
+
+
+    /* HAMBURGER LINES */
+
+    .mobile-menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 1.5px;
+        background: #ffffff;
+
+        transition:
+            width 0.3s ease,
+            transform 0.35s ease,
+            opacity 0.25s ease;
+    }
+
+    .mobile-menu-toggle span:nth-child(2) {
+        width: 17px;
+    }
+
+
+    /* HOVER EFFECT */
+
+    .mobile-menu-toggle:hover span:nth-child(2) {
+        width: 25px;
+    }
+
+
+    /* ACTIVE — TRANSFORM TO X */
+
+    .mobile-menu-toggle.is-active span:nth-child(1) {
+        width: 25px;
+        transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .mobile-menu-toggle.is-active span:nth-child(2) {
+        opacity: 0;
+        width: 0;
+    }
+
+    .mobile-menu-toggle.is-active span:nth-child(3) {
+        width: 25px;
+        transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+}
+
+
+/* =========================================================
+   SPTRDITZ — COMPACT MOBILE HEADER
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: 76px !important;
+        min-height: 76px !important;
+        padding: 0 18px !important;
+
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+}
+
+
+
+/* =========================================================
+   SPTRDITZ — FINAL GLOBAL STICKY NAVBAR
+========================================================= */
+
+/* STICKY FOR DESKTOP AND MOBILE */
+
+.navbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+}
+
+
+/* DESKTOP NAVBAR POSITION */
+
+@media (min-width: 769px) {
+
+
+.navbar {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+
+    background: rgba(9, 9, 9, 0.78) !important;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+
+}

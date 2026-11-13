@@ -12,38 +12,8 @@
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-
-        <div class="logo">
-            <a href="/">
-                <img
-                    src="{{ asset('assets/images/logo-sptrditz.png') }}"
-                    alt="SPTRDITZ"
-                >
-            </a>
-        </div>
-
-        <nav class="nav-menu">
-            <a href="/">Home</a>
-            <a href="/shop">Shop</a>
-            <a href="/collection">Collection</a>
-            <a href="/about">About</a>
-            <a
-                href="/contact"
-                aria-current="page"
-            >
-                Contact
-            </a>
-        </nav>
-
-        <div class="nav-actions">
-            <a href="/shop#shop-search">Search</a>
-            <a href="/cart">Cart</a>
-        </div>
-
-    </header>
-
+    {{-- SHARED NAVBAR --}}
+@include('components.navbar')
 
     <!-- CONTACT PAGE -->
     <main class="contact-page">

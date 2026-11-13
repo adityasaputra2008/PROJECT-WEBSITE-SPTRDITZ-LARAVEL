@@ -12,32 +12,8 @@
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-
-        <div class="logo">
-            <a href="/">
-                <img
-                    src="{{ asset('assets/images/logo-sptrditz.png') }}"
-                    alt="SPTRDITZ"
-                >
-            </a>
-        </div>
-
-        <nav class="nav-menu">
-            <a href="/">Home</a>
-            <a href="/shop">Shop</a>
-            <a href="/collection">Collection</a>
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
-        </nav>
-
-        <div class="nav-actions">
-            <a href="/shop#shop-search">Search</a>
-            <a href="/cart">Cart</a>
-        </div>
-
-    </header>
+ {{-- SHARED NAVBAR --}}
+@include('components.navbar')
 
     <!-- PRODUCT DETAIL -->
     <main>
@@ -48,29 +24,29 @@
             data-product-name="{{ $product->name }}"
             data-product-category="{{ $product->category ?? 'SPTRDITZ COLLECTION' }}"
             data-product-price="{{ $product->price }}"
-            data-product-image="{{ $product->image ? asset('assets/images/' . $product->image) : '' }}"
+            data-product-image="{{ $product->image_url ?? '' }}"
             data-product-description="{{ $product->description ?? '' }}"
         >
 
             <!-- PRODUCT IMAGE -->
-            <div class="product-detail-image">
+<div class="product-detail-image">
 
-                @if ($product->image)
-                    <img
-                        src="{{ asset('assets/images/' . $product->image) }}"
-                        alt="{{ $product->name }}"
-                        id="product-detail-image"
-                    >
-                @else
-                    <img
-                        src=""
-                        alt="{{ $product->name }}"
-                        id="product-detail-image"
-                        style="display: none;"
-                    >
-                @endif
+    @if ($product->image_url)
+        <img
+            src="{{ $product->image_url }}"
+            alt="{{ $product->name }}"
+            id="product-detail-image"
+        >
+    @else
+        <img
+            src=""
+            alt="{{ $product->name }}"
+            id="product-detail-image"
+            style="display: none;"
+        >
+    @endif
 
-            </div>
+</div>
 
             <!-- PRODUCT INFORMATION -->
             <div class="product-detail-info">

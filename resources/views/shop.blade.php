@@ -180,80 +180,8 @@
 
 <body>
 
-
-    <!-- =========================================================
-         NAVBAR
-    ========================================================== -->
-
-    <header class="navbar">
-
-
-        <div class="logo">
-
-            <a
-                href="/"
-                aria-label="SPTRDITZ Home"
-            >
-
-                <img
-                    src="{{ asset('assets/images/logo-sptrditz.png') }}"
-                    alt="SPTRDITZ"
-                >
-
-            </a>
-
-        </div>
-
-
-
-        <nav
-            class="nav-menu"
-            aria-label="Main Navigation"
-        >
-
-            <a href="/">
-                Home
-            </a>
-
-            <a
-                href="/shop"
-                aria-current="page"
-            >
-                Shop
-            </a>
-
-            <a href="/collection">
-                Collection
-            </a>
-
-            <a href="/about">
-                About
-            </a>
-
-            <a href="/contact">
-                Contact
-            </a>
-
-        </nav>
-
-
-
-        <div class="nav-actions">
-
-            <a href="/shop#shop-search">
-                Search
-            </a>
-
-            <a href="/cart">
-                Cart
-            </a>
-
-        </div>
-
-
-    </header>
-
-
+{{-- SHARED NAVBAR --}}
+@include('components.navbar')
 
     <main>
 
@@ -488,19 +416,18 @@
                         data-product-id="{{ $product->id }}"
                         data-category="{{ $categorySlug }}"
                     >
-                        <div class="shop-product-image">
-                            @if ($product->image)
-                                <img
-                                    src="{{ asset('assets/images/' . $product->image) }}"
-                                    alt="{{ $product->name }}"
-                                    loading="lazy"
-                                >
-                            @else
-                                <div class="shop-product-placeholder">
-                                    <span>{{ $product->name }}</span>
-                                    <small>SPTRDITZ COLLECTION</small>
-                                </div>
-                            @endif
+                        <div class="shop-product-image">@if ($product->image_url)
+    <img
+        src="{{ $product->image_url }}"
+        alt="{{ $product->name }}"
+        loading="lazy"
+    >
+@else
+    <div class="shop-product-placeholder">
+        <span>{{ $product->name }}</span>
+        <small>SPTRDITZ COLLECTION</small>
+    </div>
+@endif
                         </div>
 
                         <div class="shop-product-info">

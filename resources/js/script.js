@@ -1717,6 +1717,155 @@ if (
             );
         });
 
+
+    /* =========================================================
+       MOBILE NAVIGATION
+       ========================================================= */
+
+    const mobileMenuToggle = document.querySelector(
+        ".mobile-menu-toggle"
+    );
+
+    const mobileNavigation = document.querySelector(
+        ".mobile-navigation"
+    );
+
+    const navbar = document.querySelector(".navbar");
+
+    if (
+        mobileMenuToggle &&
+        mobileNavigation &&
+        navbar
+    ) {
+
+        const closeMobileMenu = (
+            restoreFocus = false
+        ) => {
+
+            mobileMenuToggle.classList.remove(
+                "is-active"
+            );
+
+            mobileMenuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            mobileMenuToggle.setAttribute(
+                "aria-label",
+                "Open navigation menu"
+            );
+
+            mobileNavigation.hidden = true;
+
+            if (restoreFocus) {
+                mobileMenuToggle.focus();
+            }
+        };
+
+
+        const openMobileMenu = () => {
+
+            mobileNavigation.hidden = false;
+
+            mobileMenuToggle.classList.add(
+                "is-active"
+            );
+
+            mobileMenuToggle.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+            mobileMenuToggle.setAttribute(
+                "aria-label",
+                "Close navigation menu"
+            );
+
+        };
+
+
+        // TOGGLE MENU
+        mobileMenuToggle.addEventListener(
+            "click",
+            () => {
+
+                const isOpen =
+                    mobileMenuToggle.getAttribute(
+                        "aria-expanded"
+                    ) === "true";
+
+                if (isOpen) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+
+            }
+        );
+
+
+        // CLOSE AFTER CLICKING A NAVIGATION LINK
+        mobileNavigation
+            .querySelectorAll("a")
+            .forEach((link) => {
+
+                link.addEventListener(
+                    "click",
+                    () => closeMobileMenu()
+                );
+
+            });
+
+
+        // CLOSE WHEN CLICKING OUTSIDE NAVBAR
+        document.addEventListener(
+            "click",
+            (event) => {
+
+                if (
+                    !navbar.contains(event.target)
+                ) {
+                    closeMobileMenu();
+                }
+
+            }
+        );
+
+
+        // CLOSE WITH ESCAPE
+        document.addEventListener(
+            "keydown",
+            (event) => {
+
+                if (
+                    event.key === "Escape" &&
+                    mobileMenuToggle.getAttribute(
+                        "aria-expanded"
+                    ) === "true"
+                ) {
+                    closeMobileMenu(true);
+                }
+
+            }
+        );
+
+
+        // CLOSE WHEN RETURNING TO DESKTOP
+        window.addEventListener(
+            "resize",
+            () => {
+
+                if (window.innerWidth > 768) {
+                    closeMobileMenu();
+                }
+
+            }
+        );
+
+    }
+
+
     /* =========================================================
        NAVIGATION FEEDBACK
        ========================================================= */

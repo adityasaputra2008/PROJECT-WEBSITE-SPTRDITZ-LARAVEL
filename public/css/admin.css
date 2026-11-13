@@ -71,19 +71,27 @@ input {
 }
 
 .brand-symbol {
-    display: grid;
-    place-items: center;
-    width: 43px;
-    height: 43px;
-    border: 1px solid #5b5b5b;
-    background: linear-gradient(145deg, #292929, #080808 70%);
-    color: #ededed;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -2px;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
 }
+
+.brand-symbol img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
 
 .brand-copy {
     display: flex;
@@ -432,7 +440,7 @@ input {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 2px;
     margin-right: 24px;
     color: #d8d8d8;
 }
@@ -448,6 +456,15 @@ input {
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+
+
+.welcome-mark > img {
+    display: block;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+}
+
 
 .welcome-mark small {
     color: #777;
@@ -644,6 +661,15 @@ input {
     letter-spacing: -3px;
 }
 
+
+.panel-symbol img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+
 .brand-visual {
     position: relative;
     display: grid;
@@ -697,6 +723,15 @@ input {
     letter-spacing: -12px;
     text-shadow: 0 0 32px rgba(255,255,255,.12);
 }
+
+
+.visual-center-mark img {
+    display: block;
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+}
+
 
 .visual-caption,
 .visual-index {
@@ -1033,6 +1068,13 @@ input {
         margin-right: 0;
         opacity: .5;
     }
+
+
+    .welcome-mark > img {
+        width: 46px;
+        height: 46px;
+    }
+
 
     .welcome-mark > span {
         font-size: 46px;

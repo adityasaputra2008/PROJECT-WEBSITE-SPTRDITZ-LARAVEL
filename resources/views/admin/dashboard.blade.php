@@ -19,7 +19,9 @@
 
     <aside class="admin-sidebar">
         <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-            <span class="brand-symbol">SD</span>
+            <span class="brand-symbol">
+                <img src="{{ asset('assets/images/sptrditz-emblem.png') }}" alt="SPTRDITZ Emblem">
+            </span>
             <span class="brand-copy">
                 <strong>SPTRDITZ</strong>
                 <small>COLLECTION</small>
@@ -106,8 +108,8 @@
                 </div>
 
                 <div class="welcome-mark">
-                    <span>SD</span>
-                    <small>EST. 2024</small>
+                    <img src="{{ asset('assets/images/sptrditz-emblem.png') }}" alt="SPTRDITZ Emblem">
+                    <small>EST. 2026</small>
                 </div>
             </section>
 
@@ -177,14 +179,18 @@
                             <span class="section-kicker">BRAND IDENTITY</span>
                             <h2>SPTRDITZ COLLECTION</h2>
                         </div>
-                        <span class="panel-symbol">SD</span>
+                        <span class="panel-symbol">
+                            <img src="{{ asset('assets/images/sptrditz-emblem.png') }}" alt="SPTRDITZ Emblem">
+                        </span>
                     </div>
 
                     <div class="brand-visual">
                         <div class="visual-grid"></div>
                         <div class="visual-orbit orbit-one"></div>
                         <div class="visual-orbit orbit-two"></div>
-                        <div class="visual-center-mark">SD</div>
+                        <div class="visual-center-mark">
+                            <img src="{{ asset('assets/images/sptrditz-emblem.png') }}" alt="SPTRDITZ Emblem">
+                        </div>
                         <div class="visual-caption">MORE THAN JUST CLOTHES.</div>
                         <div class="visual-index">SD / 001</div>
                     </div>
@@ -194,7 +200,7 @@
                             <strong>Built with intention.</strong>
                             <span>A digital home for the SPTRDITZ vision.</span>
                         </div>
-                        <span class="brand-footer-est">EST. 2024</span>
+                        <span class="brand-footer-est">EST. 2026</span>
                     </div>
                 </article>
 

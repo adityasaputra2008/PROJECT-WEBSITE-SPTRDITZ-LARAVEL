@@ -8,42 +8,7 @@
 </head>
 <body>
 
-<header class="navbar">
-
-    <div class="logo">
-        <a href="/" aria-label="SPTRDITZ Home">
-            <img
-                src="{{ asset('assets/images/logo-sptrditz.png') }}"
-                alt="SPTRDITZ"
-            >
-        </a>
-    </div>
-
-    <nav class="nav-menu" aria-label="Main Navigation">
-
-        <a href="/">Home</a>
-
-        <a href="/shop">Shop</a>
-
-        <a href="/collection" aria-current="page">
-            Collection
-        </a>
-
-        <a href="/about">About</a>
-
-        <a href="/contact">Contact</a>
-
-    </nav>
-
-    <div class="nav-actions">
-
-        <a href="/shop#shop-search">Search</a>
-
-        <a href="/cart">Cart</a>
-
-    </div>
-
-</header>
+@include('components.navbar')
 
 <main>
 
@@ -76,11 +41,19 @@
                 >
 
                     <div class="collection-product-image">
-                        <img
-                            src="{{ asset('assets/images/' . $product->image) }}"
-                            alt="{{ $product->name }}"
-                        >
-                    </div>
+    @if ($product->image_url)
+        <img
+            src="{{ $product->image_url }}"
+            alt="{{ $product->name }}"
+            loading="lazy"
+        >
+    @else
+        <div class="shop-product-placeholder">
+            <span>{{ $product->name }}</span>
+            <small>SPTRDITZ COLLECTION</small>
+        </div>
+    @endif
+</div>
 
                     <div class="collection-product-info">
                         <h3>{{ $product->name }}</h3>

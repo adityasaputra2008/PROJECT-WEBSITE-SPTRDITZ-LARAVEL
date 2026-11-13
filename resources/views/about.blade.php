@@ -19,76 +19,7 @@
 
 <body>
 
-
-    <!-- =====================================================
-         NAVBAR
-    ====================================================== -->
-
-    <header class="navbar">
-
-        <div class="logo">
-
-            <a
-                href="/"
-                aria-label="SPTRDITZ Home"
-            >
-
-                <img
-                    src="{{ asset('assets/images/logo-sptrditz.png') }}"
-                    alt="SPTRDITZ"
-                >
-
-            </a>
-
-        </div>
-
-
-        <nav
-            class="nav-menu"
-            aria-label="Main Navigation"
-        >
-
-            <a href="/">
-                Home
-            </a>
-
-            <a href="/shop">
-                Shop
-            </a>
-
-            <a href="/collection">
-                Collection
-            </a>
-
-            <a
-                href="/about"
-                aria-current="page"
-            >
-                About
-            </a>
-
-            <a href="/contact">
-                Contact
-            </a>
-
-        </nav>
-
-
-        <div class="nav-actions">
-
-            <a href="/shop#shop-search">
-                Search
-            </a>
-
-            <a href="/cart">
-                Cart
-            </a>
-
-        </div>
-
-    </header>
-
-
+@include('components.navbar')
 
     <!-- =====================================================
          ABOUT PAGE
