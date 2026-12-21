@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -15,6 +17,9 @@ class Product extends Model
         'category',
         'color',
         'image',
+        'image_back',
+        'model_3d',
+        'material_tags',
         'stock',
         'is_active',
     ];
@@ -23,6 +28,7 @@ class Product extends Model
     {
         return [
             'price' => 'decimal:2',
+            'material_tags' => 'array',
             'stock' => 'integer',
             'is_active' => 'boolean',
         ];
@@ -30,28 +36,94 @@ class Product extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        $image = trim((string) $this->image);
+        return $this->resolveProductImageUrl($this->image);
+    }
 
-        if ($image === '') {
+    public function getImageBackUrlAttribute(): ?string
+    {
+        return $this->resolveProductImageUrl($this->image_back);
+    }
+
+    public function getModel3dUrlAttribute(): ?string
+    {
+        $model = trim((string) $this->model_3d);
+
+        if ($model === '') {
+            return null;
+        }
+
+        if (str_starts_with($model, 'models/')) {
+            if (! Storage::disk('public')->exists($model)) {
+                return null;
+            }
+
+            return asset('storage/'.$model);
+        }
+
+        $modelPath = public_path('assets/models/'.$model);
+
+        if (! is_file($modelPath)) {
+            return null;
+        }
+
+        return asset('assets/models/'.$model);
+    }
+
+    public function resolveAssetFilePath(?string $asset, string $defaultDirectory = 'assets/products'): ?string
+    {
+        $value = trim((string) $asset);
+
+        if ($value === '') {
+            return null;
+        }
+
+        if (str_starts_with($value, 'products/') || str_starts_with($value, 'models/')) {
+            $storagePath = Storage::disk('public')->path($value);
+
+            return is_file($storagePath) ? $storagePath : null;
+        }
+
+        $candidates = [
+            public_path(trim($defaultDirectory, '/').'/'.$value),
+            public_path('assets/images/'.$value),
+        ];
+
+        foreach ($candidates as $path) {
+            if (is_file($path)) {
+                return $path;
+            }
+        }
+
+        return null;
+    }
+
+    private function resolveProductImageUrl(?string $image): ?string
+    {
+        $value = trim((string) $image);
+
+        if ($value === '') {
             return null;
         }
 
         // Uploaded images in Laravel storage.
-        if (str_starts_with($image, 'products/')) {
-            if (!Storage::disk('public')->exists($image)) {
+        if (str_starts_with($value, 'products/')) {
+            if (! Storage::disk('public')->exists($value)) {
                 return null;
             }
 
-            return asset('storage/' . $image);
+            return asset('storage/'.$value);
         }
 
-        // Default images in public/assets/images.
-        $imagePath = public_path('assets/images/' . $image);
-
-        if (!is_file($imagePath)) {
-            return null;
+        // Standardized product assets in public/assets/products.
+        if (is_file(public_path('assets/products/'.$value))) {
+            return asset('assets/products/'.$value);
         }
 
-        return asset('assets/images/' . $image);
+        // Legacy default images in public/assets/images.
+        if (is_file(public_path('assets/images/'.$value))) {
+            return asset('assets/images/'.$value);
+        }
+
+        return null;
     }
 }
