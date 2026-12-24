@@ -709,55 +709,158 @@
                             </div>
 
 
-{{-- CURRENT IMAGE --}}
-<div class="create-field full">
-    <label>Gambar Produk Saat Ini</label>
+                            {{-- MATERIAL TAGS --}}
+                            <div class="create-field full">
+                                <label for="material_tags">
+                                    Tag Bahan / Material <span>(opsional)</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="material_tags"
+                                    name="material_tags"
+                                    value="{{ old('material_tags', is_array($product->material_tags) ? implode(', ', $product->material_tags) : '') }}"
+                                    placeholder="Contoh: cotton-280gsm, boxy-fit, chrome-plastisol"
+                                    maxlength="1000"
+                                >
+                                <small class="create-hint">
+                                    Pisahkan setiap tag bahan dengan tanda koma (,). Maksimal 20 tag.
+                                </small>
+                                @error('material_tags')
+                                    <span class="create-error">{{ $message }}</span>
+                                @enderror
+                            </div>
 
-    @if ($product->image_url)
-        <div class="current-image">
-            <img
-                src="{{ $product->image_url }}"
-                alt="Gambar {{ $product->name }}"
-            >
+                            {{-- CURRENT IMAGE (FRONT) --}}
+                            <div class="create-field">
+                                <label>Gambar Tampak Depan Saat Ini</label>
 
-            <div class="current-image-info">
-                <strong>Gambar tersimpan</strong>
-                <p>
-                    Pilih gambar baru di bawah jika
-                    ingin menggantinya. Jika tidak,
-                    gambar lama akan dipertahankan.
-                </p>
-            </div>
-        </div>
-    @else
-        <div class="no-image">
-            Produk ini belum memiliki gambar.
-            Kamu bisa menambahkan gambar melalui
-            kolom upload di bawah.
-        </div>
-    @endif
+                                @if ($product->image_url)
+                                    <div class="current-image">
+                                        <img
+                                            src="{{ $product->image_url }}"
+                                            alt="Tampak depan {{ $product->name }}"
+                                        >
 
-    <label for="image">
-        Ganti Gambar <span>(opsional)</span>
-    </label>
+                                        <div class="current-image-info">
+                                            <strong>Tampak depan tersimpan</strong>
+                                            <p>
+                                                Upload gambar baru di bawah untuk mengganti.
+                                                File lama akan otomatis dihapus dari storage.
+                                            </p>
+                                        </div>
+                                    </div>
+                                @else
+                                    <div class="no-image">
+                                        Belum ada gambar tampak depan.
+                                    </div>
+                                @endif
 
-    <input
-        type="file"
-        id="image"
-        name="image"
-        accept=".jpg,.jpeg,.png,.webp"
-    >
+                                <label for="image">
+                                    Ganti Tampak Depan <span>(opsional)</span>
+                                </label>
 
-    <small class="create-hint">
-        Format JPG, JPEG, PNG, atau WEBP.
-        Maksimal 5 MB.
-    </small>
+                                <input
+                                    type="file"
+                                    id="image"
+                                    name="image"
+                                    accept=".jpg,.jpeg,.png,.webp"
+                                >
 
-    @error('image')
-        <span class="create-error">{{ $message }}</span>
-    @enderror
-</div>
+                                <small class="create-hint">
+                                    Format JPG, JPEG, PNG, atau WEBP. Maksimal 5 MB.
+                                </small>
 
+                                @error('image')
+                                    <span class="create-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            {{-- CURRENT IMAGE (BACK) --}}
+                            <div class="create-field">
+                                <label>Gambar Tampak Belakang Saat Ini</label>
+
+                                @if ($product->image_back_url)
+                                    <div class="current-image">
+                                        <img
+                                            src="{{ $product->image_back_url }}"
+                                            alt="Tampak belakang {{ $product->name }}"
+                                        >
+
+                                        <div class="current-image-info">
+                                            <strong>Tampak belakang tersimpan</strong>
+                                            <p>
+                                                Upload gambar baru di bawah untuk mengganti.
+                                                File lama akan otomatis dihapus dari storage.
+                                            </p>
+                                        </div>
+                                    </div>
+                                @else
+                                    <div class="no-image">
+                                        Belum ada gambar tampak belakang.
+                                    </div>
+                                @endif
+
+                                <label for="image_back">
+                                    Ganti / Tambah Tampak Belakang <span>(opsional)</span>
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="image_back"
+                                    name="image_back"
+                                    accept=".jpg,.jpeg,.png,.webp"
+                                >
+
+                                <small class="create-hint">
+                                    Format JPG, JPEG, PNG, atau WEBP. Maksimal 5 MB.
+                                </small>
+
+                                @error('image_back')
+                                    <span class="create-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            {{-- CURRENT 3D MODEL --}}
+                            <div class="create-field full">
+                                <label>Model 3D Produk Saat Ini</label>
+
+                                @if ($product->model_3d_url)
+                                    <div class="current-image">
+                                        <div class="current-image-info">
+                                            <strong>Model 3D tersimpan ({{ basename((string) $product->model_3d) }})</strong>
+                                            <p>
+                                                File 3D aktif dan siap dimuat oleh Scene 3D &amp; Viewer 3D.
+                                                Upload file baru di bawah jika ingin menggantinya (file lama akan dihapus).
+                                            </p>
+                                        </div>
+                                    </div>
+                                @else
+                                    <div class="no-image">
+                                        Produk ini belum memiliki model 3D (.glb / .gltf).
+                                    </div>
+                                @endif
+
+                                <label for="model_3d">
+                                    Upload / Ganti Model 3D <span>(opsional)</span>
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="model_3d"
+                                    name="model_3d"
+                                    accept=".glb,.gltf"
+                                >
+
+                                <small class="create-hint">
+                                    Format glTF 2.0 (.glb atau .gltf). Maksimal 20 MB (disarankan &lt; 5 MB dengan kompresi Draco).
+                                </small>
+
+                                @error('model_3d')
+                                    <span class="create-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                        </div>
 
                         {{-- ACTIVE STATUS --}}
                         <div class="create-checkbox">

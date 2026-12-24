@@ -688,10 +688,34 @@
                                 @enderror
                             </div>
 
-                            {{-- PRODUCT IMAGE --}}
+                            {{-- MATERIAL TAGS --}}
                             <div class="create-field full">
+                                <label for="material_tags">
+                                    Tag Bahan / Material <span>(opsional)</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="material_tags"
+                                    name="material_tags"
+                                    value="{{ old('material_tags') }}"
+                                    placeholder="Contoh: cotton-280gsm, boxy-fit, chrome-plastisol"
+                                    maxlength="1000"
+                                >
+
+                                <small class="create-hint">
+                                    Pisahkan setiap tag bahan dengan tanda koma (,). Maksimal 20 tag.
+                                </small>
+
+                                @error('material_tags')
+                                    <span class="create-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            {{-- PRODUCT IMAGE (FRONT) --}}
+                            <div class="create-field">
                                 <label for="image">
-                                    Gambar Produk <span>(opsional)</span>
+                                    Gambar Produk — Tampak Depan <span>(opsional)</span>
                                 </label>
 
                                 <input
@@ -702,11 +726,54 @@
                                 >
 
                                 <small class="create-hint">
-                                    Format JPG, JPEG, PNG, atau WEBP.
-                                    Maksimal 5 MB.
+                                    Format JPG, JPEG, PNG, atau WEBP (disarankan transparan). Maksimal 5 MB.
                                 </small>
 
                                 @error('image')
+                                    <span class="create-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            {{-- PRODUCT IMAGE (BACK) --}}
+                            <div class="create-field">
+                                <label for="image_back">
+                                    Gambar Produk — Tampak Belakang <span>(opsional)</span>
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="image_back"
+                                    name="image_back"
+                                    accept=".jpg,.jpeg,.png,.webp"
+                                >
+
+                                <small class="create-hint">
+                                    Format JPG, JPEG, PNG, atau WEBP (disarankan transparan). Maksimal 5 MB.
+                                </small>
+
+                                @error('image_back')
+                                    <span class="create-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            {{-- 3D MODEL (.GLB / .GLTF) --}}
+                            <div class="create-field full">
+                                <label for="model_3d">
+                                    Model 3D Produk (.glb / .gltf) <span>(opsional)</span>
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="model_3d"
+                                    name="model_3d"
+                                    accept=".glb,.gltf"
+                                >
+
+                                <small class="create-hint">
+                                    Format glTF 2.0 (.glb atau .gltf). Maksimal 20 MB (disarankan &lt; 5 MB dengan kompresi Draco).
+                                </small>
+
+                                @error('model_3d')
                                     <span class="create-error">{{ $message }}</span>
                                 @enderror
                             </div>
