@@ -202,13 +202,19 @@
                 <span class="cart-drawer-total-price" data-cart-drawer-total>Rp0</span>
             </div>
 
+            <div class="cart-checkout-alert" data-cart-drawer-alert role="alert" hidden></div>
+
             <div class="cart-drawer-actions">
                 <a href="{{ route('cart') }}" class="cart-drawer-btn cart-drawer-btn--secondary">
                     View Cart
                 </a>
-                <a href="{{ route('cart') }}#checkout-button" class="cart-drawer-btn cart-drawer-btn--primary">
+                <button
+                    type="button"
+                    class="cart-drawer-btn cart-drawer-btn--primary"
+                    data-cart-drawer-checkout
+                >
                     Checkout
-                </a>
+                </button>
             </div>
         </div>
     </aside>

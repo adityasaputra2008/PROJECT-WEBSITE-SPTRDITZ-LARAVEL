@@ -77,6 +77,125 @@ export function initCartDrawer() {
     const totalEl = root.querySelector('[data-cart-drawer-total]');
     const openTriggers = Array.from(document.querySelectorAll('[data-cart-drawer-open]'));
     const closeTriggers = Array.from(root.querySelectorAll('[data-cart-drawer-close]'));
+    const drawerCheckoutBtn = root.querySelector('[data-cart-drawer-checkout]');
+    const drawerAlertEl = root.querySelector('[data-cart-drawer-alert]');
+    const pageCheckoutBtn = document.getElementById('checkout-button');
+    const pageAlertEl = document.querySelector('[data-cart-page-alert]');
+
+    const renderAlert = (alertEl, title, messages = []) => {
+        if (!alertEl) {
+            return;
+        }
+
+        if (!title && messages.length === 0) {
+            alertEl.hidden = true;
+            alertEl.replaceChildren();
+
+            return;
+        }
+
+        alertEl.replaceChildren();
+
+        if (title) {
+            const strong = document.createElement('strong');
+            strong.textContent = title;
+            alertEl.appendChild(strong);
+        }
+
+        if (messages.length > 0) {
+            const list = document.createElement('ul');
+            messages.forEach((msg) => {
+                const li = document.createElement('li');
+                li.textContent = String(msg);
+                list.appendChild(li);
+            });
+            alertEl.appendChild(list);
+        }
+
+        alertEl.hidden = false;
+    };
+
+    const clearAlerts = () => {
+        renderAlert(drawerAlertEl, '');
+        renderAlert(pageAlertEl, '');
+    };
+
+    const processCheckout = async (buttonEl, alertEl) => {
+        clearAlerts();
+        const cart = readCart();
+
+        if (cart.length === 0) {
+            renderAlert(alertEl, 'Keranjang masih kosong.', [
+                'Tambahkan minimal 1 produk sebelum melakukan checkout.',
+            ]);
+
+            return;
+        }
+
+        const originalLabel = buttonEl?.textContent || 'Checkout';
+        if (buttonEl) {
+            buttonEl.disabled = true;
+            buttonEl.textContent = 'Validating...';
+        }
+
+        try {
+            const response = await fetch('/api/checkout/whatsapp', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                },
+                body: JSON.stringify({
+                    items: cart.map((item) => ({
+                        product_id: Number(item.productId),
+                        size: String(item.size || 'L').toUpperCase(),
+                        quantity: Math.max(1, Number(item.quantity) || 1),
+                    })),
+                }),
+            });
+
+            const payload = await response.json().catch(() => ({}));
+
+            if (!response.ok || !payload.valid || !payload.whatsapp_url) {
+                const errorList = [];
+
+                if (Array.isArray(payload.errors)) {
+                    errorList.push(...payload.errors);
+                } else if (payload.errors && typeof payload.errors === 'object') {
+                    Object.values(payload.errors).forEach((arr) => {
+                        if (Array.isArray(arr)) {
+                            errorList.push(...arr);
+                        }
+                    });
+                }
+
+                renderAlert(
+                    alertEl,
+                    payload.message || 'Checkout gagal divalidasi.',
+                    errorList.length > 0 ? errorList : ['Periksa kembali ketersediaan produk di keranjang.']
+                );
+
+                return;
+            }
+
+            const waUrl = String(payload.whatsapp_url);
+            if (/^https:\/\/wa\.me\//i.test(waUrl)) {
+                const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+                if (!popup) {
+                    window.location.href = waUrl;
+                }
+            }
+        } catch {
+            renderAlert(alertEl, 'Gagal terhubung ke server.', [
+                'Periksa koneksi internet kamu lalu coba lagi.',
+            ]);
+        } finally {
+            if (buttonEl) {
+                buttonEl.disabled = false;
+                buttonEl.textContent = originalLabel;
+            }
+        }
+    };
 
     let isOpen = false;
     let lastTrigger = null;
@@ -295,7 +414,13 @@ export function initCartDrawer() {
         }
     });
 
-    window.addEventListener('sptrditz:cart-updated', renderDrawer);
+    drawerCheckoutBtn?.addEventListener('click', () => processCheckout(drawerCheckoutBtn, drawerAlertEl));
+    pageCheckoutBtn?.addEventListener('click', () => processCheckout(pageCheckoutBtn, pageAlertEl));
+
+    window.addEventListener('sptrditz:cart-updated', () => {
+        clearAlerts();
+        renderDrawer();
+    });
     window.addEventListener('sptrditz:cart-open', openDrawer);
     window.addEventListener('storage', (event) => {
         if (event.key === CART_STORAGE_KEY) {

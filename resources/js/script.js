@@ -1126,35 +1126,7 @@ renderProductDetail();
        CHECKOUT
        ========================================================= */
 
-    const checkoutButton =
-        document.getElementById(
-            "checkout-button"
-        );
-
-    if (checkoutButton) {
-        checkoutButton.addEventListener(
-            "click",
-            () => {
-
-                const cart =
-                    getCart();
-
-                if (
-                    cart.length === 0
-                ) {
-                    showToast(
-                        "YOUR CART IS EMPTY"
-                    );
-
-                    return;
-                }
-
-                showToast(
-                    "CHECKOUT READY"
-                );
-            }
-        );
-    }
+    // Checkout is handled by resources/js/cart/cart-drawer.js via POST /api/checkout/whatsapp.
 
    
 /* =========================================================

@@ -95,12 +95,19 @@
                     </div>
 
 
+                    <div
+                        class="cart-checkout-alert"
+                        data-cart-page-alert
+                        role="alert"
+                        hidden
+                    ></div>
+
                     <button
                         type="button"
                         class="checkout-button"
                         id="checkout-button"
                     >
-                        CHECKOUT
+                        CHECKOUT VIA WHATSAPP
                     </button>
 
                 </aside>

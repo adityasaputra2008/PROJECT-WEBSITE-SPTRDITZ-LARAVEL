@@ -404,3 +404,28 @@
     display: none !important;
 }
 
+
+.cart-checkout-alert {
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 118, 118, 0.45);
+    background: rgba(120, 24, 24, 0.36);
+    color: #ffd1d1;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.cart-checkout-alert[hidden] {
+    display: none !important;
+}
+
+.cart-checkout-alert ul {
+    margin: 6px 0 0;
+    padding-left: 16px;
+}
+
+.cart-drawer-btn:disabled,
+.checkout-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
