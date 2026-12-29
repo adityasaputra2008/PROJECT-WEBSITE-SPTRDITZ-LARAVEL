@@ -5,9 +5,11 @@ use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminLookController;
 use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\Admin\AdminSettingController;
 use App\Http\Controllers\ProductController;
 use App\Models\Look;
 use App\Models\Product;
+use App\Models\SiteSetting;
 use Illuminate\Support\Facades\Route;
 
 // ==========================================
@@ -26,7 +28,9 @@ Route::get('/', function () {
         ->orderByRaw("CASE WHEN model_3d IS NOT NULL AND model_3d != '' THEN 0 WHEN slug = 'sptrditz-cyber-chrome-blue-boxy-tee' THEN 1 ELSE 2 END")
         ->first();
 
-    return view('home', compact('products', 'flagshipProduct'));
+    $backgroundTheme = SiteSetting::backgroundTheme();
+
+    return view('home', compact('products', 'flagshipProduct', 'backgroundTheme'));
 })->name('home');
 
 Route::get('/shop', [ProductController::class, 'index'])
@@ -137,6 +141,16 @@ Route::prefix('admin')
 
         Route::delete('/looks/{look}', [AdminLookController::class, 'destroy'])
             ->name('looks.destroy');
+
+        // ==========================================
+        // PENGATURAN TEMA BACKGROUND
+        // ==========================================
+
+        Route::get('/settings', [AdminSettingController::class, 'edit'])
+            ->name('settings.edit');
+
+        Route::put('/settings', [AdminSettingController::class, 'update'])
+            ->name('settings.update');
 
         // Logout Admin
         Route::post('/logout', [AdminAuthController::class, 'logout'])

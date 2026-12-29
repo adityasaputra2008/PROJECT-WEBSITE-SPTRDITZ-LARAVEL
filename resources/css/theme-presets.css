@@ -1,0 +1,65 @@
+/* =========================================================
+   SPTRDITZ — 5 DYNAMIC BACKGROUND THEME PRESETS
+   Applied dynamically on Home & Shop via body[data-bg-theme]
+   ========================================================= */
+
+/* 1. Abstract Shader (Default Cyber Chrome & Electric Blue) */
+body[data-bg-theme="abstract-shader"] {
+    background-color: #06070a;
+}
+
+/* 2. Clouds / Sky (Atmospheric Twilight Slate-Indigo Cloudscape) */
+body[data-bg-theme="clouds-sky"] {
+    background:
+        radial-gradient(ellipse at 22% 14%, rgba(132, 168, 214, 0.24), transparent 52%),
+        radial-gradient(ellipse at 78% 28%, rgba(92, 132, 186, 0.2), transparent 50%),
+        linear-gradient(180deg, #162235 0%, #0e1624 46%, #080b12 100%);
+    background-attachment: fixed;
+}
+
+body[data-bg-theme="clouds-sky"] .shop-3d-section {
+    background:
+        radial-gradient(circle at 50% 28%, rgba(145, 186, 236, 0.2), transparent 60%),
+        linear-gradient(180deg, rgba(24, 38, 58, 0.72) 0%, rgba(10, 15, 24, 0.92) 100%);
+}
+
+/* 3. Dark Studio (Brutalist Charcoal + Focused Top Studio Spotlight) */
+body[data-bg-theme="dark-studio"] {
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.09), transparent 44%),
+        linear-gradient(180deg, #14161a 0%, #0b0c0e 55%, #060708 100%);
+    background-attachment: fixed;
+}
+
+body[data-bg-theme="dark-studio"] .shop-3d-section {
+    background:
+        radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.1), transparent 55%),
+        linear-gradient(180deg, #16181d 0%, #090a0c 100%);
+}
+
+/* 4. Dynamic Gradient (Midnight Indigo, Deep Violet & Cyber Cyan) */
+body[data-bg-theme="gradient"] {
+    background:
+        radial-gradient(circle at 14% 20%, rgba(124, 58, 237, 0.22), transparent 46%),
+        radial-gradient(circle at 86% 24%, rgba(14, 165, 233, 0.2), transparent 46%),
+        linear-gradient(155deg, #110b22 0%, #0b1628 52%, #07131c 100%);
+    background-attachment: fixed;
+}
+
+body[data-bg-theme="gradient"] .shop-3d-section {
+    background:
+        radial-gradient(circle at 22% 35%, rgba(139, 92, 246, 0.2), transparent 55%),
+        radial-gradient(circle at 78% 60%, rgba(14, 165, 233, 0.18), transparent 55%),
+        linear-gradient(160deg, rgba(18, 12, 34, 0.85) 0%, rgba(8, 18, 30, 0.94) 100%);
+}
+
+/* 5. Solid Minimalist (Pure Matte Obsidian Editorial) */
+body[data-bg-theme="solid-minimalist"] {
+    background: #07080a !important;
+}
+
+body[data-bg-theme="solid-minimalist"] .hero.hero-3d,
+body[data-bg-theme="solid-minimalist"] .shop-3d-section,
+body[data-bg-theme="solid-minimalist"] .scrolly-section {
+    background: #07080a;
+}

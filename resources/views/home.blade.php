@@ -81,7 +81,7 @@
 </head>
 
 
-<body>
+<body data-bg-theme="{{ $backgroundTheme ?? 'abstract-shader' }}">
 
 @include('components.navbar')
 

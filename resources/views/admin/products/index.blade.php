@@ -347,7 +347,7 @@
                 <span class="nav-arrow">↗</span>
             </a>
             <div class="sidebar-section-label sidebar-section-spaced">SYSTEM</div>
-            <a href="{{ route('admin.dashboard') }}#settings" class="nav-item">
+            <a href="{{ route('admin.settings.edit') }}" class="nav-item">
                 <span class="nav-icon">⚙</span>
                 <span>Settings</span>
                 <span class="nav-arrow">↗</span>

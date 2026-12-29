@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Models\SiteSetting;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -14,7 +15,9 @@ class ProductController extends Controller
             ->latest()
             ->get();
 
-        return view('shop', compact('products'));
+        $backgroundTheme = SiteSetting::backgroundTheme();
+
+        return view('shop', compact('products', 'backgroundTheme'));
     }
 
     public function show(string $slug): View

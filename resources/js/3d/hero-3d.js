@@ -14,6 +14,10 @@ const FRAGMENT_SHADER = `
     uniform float uTime;
     uniform vec2 uResolution;
     uniform vec2 uMouse;
+    uniform vec3 uColorBase;
+    uniform vec3 uColorMid;
+    uniform vec3 uColorAccent;
+    uniform float uMistStrength;
     varying vec2 vUv;
 
     float hash(vec2 p) {
@@ -54,18 +58,13 @@ const FRAGMENT_SHADER = `
         float n2 = fbm(p * 3.4 - vec2(t * 0.7, t * 0.4) + n1 * 1.1);
         float mist = smoothstep(0.22, 0.88, n2);
 
-        // Deep obsidian base + brushed steel fog + subtle electric cyber-blue accent
-        vec3 baseObsidian = vec3(0.025, 0.028, 0.036);
-        vec3 chromeMist   = vec3(0.14, 0.16, 0.21);
-        vec3 cyberBlue    = vec3(0.11, 0.34, 0.68);
-
-        vec3 col = mix(baseObsidian, chromeMist, mist * 0.72);
+        vec3 col = mix(uColorBase, uColorMid, mist * uMistStrength);
 
         // Glow focal pool around 3D emblem area
         vec2 focal = aspect > 1.05 ? vec2(0.28, 0.02) : vec2(0.0, 0.24);
         float dist = length(p - focal - mouseOffset * 0.45);
         float halo = exp(-dist * 2.55) * (0.55 + 0.45 * n1);
-        col += cyberBlue * halo * 0.55;
+        col += uColorAccent * halo * (0.55 * max(uMistStrength, 0.25));
 
         // Subtle vignette for strong foreground text readability
         float vignette = smoothstep(1.35, 0.28, length(p));
@@ -120,10 +119,24 @@ export async function initHero3d() {
         // Background atmospheric shader scene (orthographic fullscreen quad)
         const bgScene = new THREE.Scene();
         const bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const activeTheme = document.body.dataset.bgTheme || 'abstract-shader';
+        const themePalettes = {
+            'abstract-shader': { base: 0x06070a, mid: 0x242936, accent: 0x1c57ad, mist: 0.74 },
+            'clouds-sky': { base: 0x101a2c, mid: 0x45628a, accent: 0x7cb2ec, mist: 0.88 },
+            'dark-studio': { base: 0x08090b, mid: 0x23262c, accent: 0x484d57, mist: 0.52 },
+            gradient: { base: 0x100a22, mid: 0x1c2b56, accent: 0x18a3d8, mist: 0.82 },
+            'solid-minimalist': { base: 0x07080a, mid: 0x0a0b0e, accent: 0x14171f, mist: 0.14 },
+        };
+        const palette = themePalettes[activeTheme] || themePalettes['abstract-shader'];
+
         const bgUniforms = {
             uTime: { value: 0 },
             uResolution: { value: new THREE.Vector2(1, 1) },
             uMouse: { value: new THREE.Vector2(0, 0) },
+            uColorBase: { value: new THREE.Color(palette.base) },
+            uColorMid: { value: new THREE.Color(palette.mid) },
+            uColorAccent: { value: new THREE.Color(palette.accent) },
+            uMistStrength: { value: palette.mist },
         };
 
         const bgMaterial = new THREE.ShaderMaterial({
