@@ -1,6 +1,7 @@
 import './script.js';
 import { initGsap } from './animations/gsap-init.js';
 import { init3dEngine } from './3d/engine.js';
+import { initHero3d } from './3d/hero-3d.js';
 import { initClothingRail } from './3d/clothing-rail.js';
 import { initProductViewer } from './3d/product-viewer.js';
 import { initCartDrawer } from './cart/cart-drawer.js';
@@ -10,6 +11,9 @@ const bootInteractiveModules = () => {
     initCartDrawer();
     initClothingRail();
     initProductViewer();
+    initHero3d().catch(() => {
+        // Fallback gracefully to 2D emblem if Hero 3D fails to boot.
+    });
     init3dEngine().catch(() => {
         // Fallback gracefully to 2D UI if 3D bootstrap fails unexpectedly.
     });

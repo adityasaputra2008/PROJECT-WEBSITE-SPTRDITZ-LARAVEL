@@ -93,9 +93,25 @@
              HERO
         ====================================================== -->
 
-        <section class="hero">
+        <section
+            class="hero hero-3d"
+            data-hero-3d
+            data-hero-svg-url="{{ asset('assets/brand/logo-sptrditz.svg') }}"
+        >
+
+            {{-- Dynamic Atmospheric Shader & 3D Chrome SPTRDITZ Emblem Canvas --}}
+            <div class="hero-3d-canvas-wrap" aria-hidden="true">
+                <canvas class="hero-3d-canvas" data-hero-3d-canvas></canvas>
+            </div>
+
+            <div class="hero-3d-scrim" aria-hidden="true"></div>
 
             <div class="hero-content">
+
+                <p class="hero-3d-kicker">
+                    <span class="hero-3d-kicker-dot" aria-hidden="true"></span>
+                    <span>SPTRDITZ COLLECTION • DROP 01</span>
+                </p>
 
                 <h1>
                     CONTEMPORARY YOUTH FASHION
@@ -106,25 +122,38 @@
                     for a new generation.
                 </p>
 
-                <a
-                    href="/collection"
-                    class="hero-button"
-                >
-                    EXPLORE COLLECTION
-                </a>
+                <div class="hero-3d-cta-row">
+                    <a
+                        href="{{ route('collection') }}"
+                        class="hero-button"
+                    >
+                        EXPLORE COLLECTION
+                    </a>
+
+                    <a
+                        href="{{ route('shop') }}"
+                        class="hero-3d-secondary-btn"
+                    >
+                        VIEW SHOP
+                    </a>
+                </div>
 
             </div>
 
-
-            <div class="hero-image">
-
+            <div class="hero-3d-stage-anchor" aria-hidden="true">
                 <img
-                    src="{{ asset('assets/images/hero-image.png') }}"
-                    alt="SPTRDITZ Contemporary Youth Fashion"
+                    class="hero-3d-fallback-emblem"
+                    src="{{ asset('assets/brand/logo-sptrditz.svg') }}"
+                    alt="SPTRDITZ Chrome Emblem"
+                    width="466"
+                    height="464"
                     fetchpriority="high"
                 >
-
             </div>
+
+            <span class="hero-3d-hint" aria-hidden="true">
+                MOVE CURSOR TO INTERACT • 3D CHROME EMBLEM
+            </span>
 
         </section>
 
