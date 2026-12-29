@@ -151,7 +151,7 @@
             <div class="about-page-image">
 
                 <img
-                    src="{{ asset('assets/images/about-image.png') }}"
+                    src="{{ asset('assets/images/about-image.webp') }}"
                     alt="SPTRDITZ Collection"
                     loading="lazy"
                 >

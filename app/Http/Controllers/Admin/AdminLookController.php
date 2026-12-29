@@ -32,9 +32,13 @@ class AdminLookController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        $totalLooks = Look::count();
-        $activeLooks = Look::where('is_active', true)->count();
-        $inactiveLooks = Look::where('is_active', false)->count();
+        $stats = Look::query()
+            ->selectRaw('COUNT(*) as total, SUM(CASE WHEN is_active = 1 THEN 1 ELSE 0 END) as active, SUM(CASE WHEN is_active = 0 THEN 1 ELSE 0 END) as inactive')
+            ->first();
+
+        $totalLooks = (int) ($stats->total ?? 0);
+        $activeLooks = (int) ($stats->active ?? 0);
+        $inactiveLooks = (int) ($stats->inactive ?? 0);
 
         return view('admin.looks.index', compact(
             'looks',

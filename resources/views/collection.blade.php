@@ -75,6 +75,7 @@
                                     data-rail-hanger
                                     data-article-code="{{ $articleCode }}"
                                     data-product-id="{{ $product->id }}"
+                                    data-product-stock="{{ (int) $product->stock }}"
                                     data-product-name="{{ $product->name }}"
                                     data-product-slug="{{ $product->slug }}"
                                     data-product-price="{{ (float) $product->price }}"

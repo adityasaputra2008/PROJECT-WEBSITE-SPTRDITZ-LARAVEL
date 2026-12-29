@@ -33,10 +33,14 @@ class AdminProductController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        $totalProducts = Product::count();
-        $activeProducts = Product::where('is_active', true)->count();
-        $inactiveProducts = Product::where('is_active', false)->count();
-        $lowStockProducts = Product::where('stock', '<=', 5)->count();
+        $stats = Product::query()
+            ->selectRaw('COUNT(*) as total, SUM(CASE WHEN is_active = 1 THEN 1 ELSE 0 END) as active, SUM(CASE WHEN is_active = 0 THEN 1 ELSE 0 END) as inactive, SUM(CASE WHEN stock <= 5 THEN 1 ELSE 0 END) as low_stock')
+            ->first();
+
+        $totalProducts = (int) ($stats->total ?? 0);
+        $activeProducts = (int) ($stats->active ?? 0);
+        $inactiveProducts = (int) ($stats->inactive ?? 0);
+        $lowStockProducts = (int) ($stats->low_stock ?? 0);
 
         return view('admin.products.index', compact(
             'products',

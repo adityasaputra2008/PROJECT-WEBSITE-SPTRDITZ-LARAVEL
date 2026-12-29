@@ -156,8 +156,11 @@ export async function initHero3d() {
 
         // Studio reflections environment for true metallic chrome sheen
         const pmremGenerator = new THREE.PMREMGenerator(renderer);
-        const envTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+        const roomEnv = new RoomEnvironment();
+        const envTexture = pmremGenerator.fromScene(roomEnv, 0.04).texture;
         scene.environment = envTexture;
+        roomEnv.dispose();
+        pmremGenerator.dispose();
 
         // Key + Rim studio lights
         const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
@@ -274,7 +277,11 @@ export async function initHero3d() {
 
         heroSection.addEventListener('pointermove', handlePointerMove, { passive: true });
         heroSection.addEventListener('pointerleave', handlePointerLeave);
-        window.addEventListener('resize', positionLogoForViewport);
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            window.clearTimeout(resizeTimer);
+            resizeTimer = window.setTimeout(positionLogoForViewport, 140);
+        });
 
         // Pause loop automatically when off-screen or tab hidden
         let isVisible = true;

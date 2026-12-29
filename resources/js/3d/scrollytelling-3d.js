@@ -176,7 +176,10 @@ export function initScrollytelling3d() {
             camera.position.set(0, 0, scrollState.cameraZ);
 
             const pmrem = new THREE.PMREMGenerator(renderer);
-            scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+            const roomEnv = new RoomEnvironment();
+            scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+            roomEnv.dispose();
+            pmrem.dispose();
 
             // Cinematic studio lights
             const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
@@ -367,7 +370,11 @@ export function initScrollytelling3d() {
             };
 
             resize();
-            window.addEventListener('resize', resize);
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                window.clearTimeout(resizeTimer);
+                resizeTimer = window.setTimeout(resize, 140);
+            });
             stageCard.classList.add('is-webgl-ready');
 
             let isVisible = true;

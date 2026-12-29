@@ -248,7 +248,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Brutalist Cyber Fit 01',
                 'slug' => 'brutalist-cyber-fit-01',
-                'model_image' => 'hero-image.png',
+                'model_image' => 'hero-image.webp',
                 'description' => 'Kombinasi flagship Drop 01 Cyber Chrome Blue bersama Flame Cyber Longsleeve untuk siluet streetwear berlapis.',
                 'is_active' => true,
                 'product_slugs' => [
@@ -259,7 +259,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Underground Concrete Fit 02',
                 'slug' => 'underground-concrete-fit-02',
-                'model_image' => 'about-image.png',
+                'model_image' => 'about-image.webp',
                 'description' => 'Gaya monokrom urban dengan tipografi berani Underground Subway dan Bold Distressed Boxy Tee.',
                 'is_active' => true,
                 'product_slugs' => [
@@ -270,7 +270,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Neon Chaos Street Fit 03',
                 'slug' => 'neon-chaos-street-fit-03',
-                'model_image' => 'campaign-image.png',
+                'model_image' => 'campaign-image.webp',
                 'description' => 'Kontras warna neon pink & electric violet untuk statement look penuh energi di malam hari.',
                 'is_active' => true,
                 'product_slugs' => [

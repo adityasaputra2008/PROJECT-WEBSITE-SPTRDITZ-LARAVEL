@@ -375,6 +375,7 @@ export function initClothingRail() {
         lastFocusedElement = hanger;
 
         const productId = Number(hanger.dataset.productId || 0);
+        const productStock = Number(hanger.dataset.productStock ?? 1);
         const name = hanger.dataset.productName || '';
         const price = hanger.dataset.productPrice || '0';
         const description = hanger.dataset.productDescription || 'No description available.';
@@ -415,6 +416,11 @@ export function initClothingRail() {
         }
         if (descEl) descEl.textContent = description;
         if (detailLink) detailLink.setAttribute('href', detailUrl);
+        if (addToBagBtn) {
+            const outOfStock = productStock <= 0;
+            addToBagBtn.disabled = outOfStock;
+            addToBagBtn.textContent = outOfStock ? 'Stok Habis' : 'Add to Bag';
+        }
 
         activeProductPayload = {
             productId,

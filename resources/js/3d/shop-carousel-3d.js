@@ -139,6 +139,7 @@ export function initShopCarousel3d() {
 
         lastTrigger = card;
         const productId = Number(card.dataset.productId || 0);
+        const productStock = Number(card.dataset.productStock ?? 1);
         const name = card.dataset.productName || 'SPTRDITZ Product';
         const price = Number(card.dataset.productPrice || 0);
         const category = card.dataset.productCategory || 'COLLECTION';
@@ -171,6 +172,11 @@ export function initShopCarousel3d() {
             }
         }
         if (descEl) descEl.textContent = description || 'Contemporary SPTRDITZ streetwear piece.';
+        if (addBtn) {
+            const outOfStock = productStock <= 0;
+            addBtn.disabled = outOfStock;
+            addBtn.textContent = outOfStock ? 'Stok Habis' : 'Add to Bag';
+        }
         if (detailLink && isSafeUrl(detailUrl)) {
             detailLink.href = detailUrl;
         }

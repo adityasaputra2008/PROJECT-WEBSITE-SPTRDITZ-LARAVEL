@@ -499,7 +499,7 @@
                 <div class="campaign-image">
 
                     <img
-                        src="{{ asset('assets/images/campaign-image.png') }}"
+                        src="{{ asset('assets/images/campaign-image.webp') }}"
                         alt="SPTRDITZ Visual Campaign"
                         loading="lazy"
                     >
@@ -656,7 +656,7 @@
                 <div class="about-image">
 
                     <img
-                        src="{{ asset('assets/images/about-image.png') }}"
+                        src="{{ asset('assets/images/about-image.webp') }}"
                         alt="SPTRDITZ About and Culture"
                         loading="lazy"
                     >

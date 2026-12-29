@@ -88,7 +88,7 @@ export async function fetchProductsFor3d(slug = null, options = {}) {
  */
 export async function init3dEngine() {
     const hasThreeCanvas = Boolean(
-        document.querySelector('[data-hero-3d], [data-scrollytelling-3d]')
+        document.querySelector('[data-hero-3d]')
     );
     const hasModelViewer = Boolean(
         document.querySelector('model-viewer, [data-product-viewer-3d]')

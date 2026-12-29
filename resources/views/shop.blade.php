@@ -329,6 +329,15 @@
                 <button
                     type="button"
                     class="shop-filter-item"
+                    data-category="longsleeves"
+                >
+                    LONGSLEEVES
+                </button>
+
+
+                <button
+                    type="button"
+                    class="shop-filter-item"
                     data-category="fitted-tees"
                 >
                     FITTED TEES
@@ -423,6 +432,7 @@
                             data-card-category="{{ $catSlug }}"
                             data-card-limited="{{ $isLimited ? 'true' : 'false' }}"
                             data-product-id="{{ $product->id }}"
+                            data-product-stock="{{ (int) $product->stock }}"
                             data-product-name="{{ $product->name }}"
                             data-product-price="{{ (float) $product->price }}"
                             data-product-compare-price="{{ $product->has_discount ? (float) $product->compare_at_price : '' }}"
