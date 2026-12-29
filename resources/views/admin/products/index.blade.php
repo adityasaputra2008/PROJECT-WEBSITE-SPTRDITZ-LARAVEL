@@ -335,6 +335,12 @@
                 <span>Products</span>
                 <span class="nav-indicator"></span>
             </a>
+            <a href="{{ route('admin.looks.index') }}" class="nav-item">
+                <span class="nav-icon">✦</span>
+                <span>Try the Look</span>
+                <span class="nav-arrow">↗</span>
+            </a>
+
             <a href="{{ route('admin.dashboard') }}#content" class="nav-item">
                 <span class="nav-icon">◈</span>
                 <span>Website Content</span>

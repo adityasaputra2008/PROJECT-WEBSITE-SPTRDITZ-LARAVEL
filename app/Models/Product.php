@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
@@ -32,6 +33,13 @@ class Product extends Model
             'stock' => 'integer',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function looks(): BelongsToMany
+    {
+        return $this->belongsToMany(Look::class, 'look_product')
+            ->withPivot('sort_order')
+            ->withTimestamps();
     }
 
     public function getImageUrlAttribute(): ?string

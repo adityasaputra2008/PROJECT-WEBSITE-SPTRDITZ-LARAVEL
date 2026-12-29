@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminLookController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\ProductController;
 use App\Models\Product;
@@ -105,6 +106,28 @@ Route::prefix('admin')
         // Menghapus produk
         Route::delete('/products/{product}', [AdminProductController::class, 'destroy'])
             ->name('products.destroy');
+
+        // ==========================================
+        // TRY THE LOOK (BUNDLING OUTFIT) — CRUD
+        // ==========================================
+
+        Route::get('/looks', [AdminLookController::class, 'index'])
+            ->name('looks.index');
+
+        Route::get('/looks/create', [AdminLookController::class, 'create'])
+            ->name('looks.create');
+
+        Route::post('/looks', [AdminLookController::class, 'store'])
+            ->name('looks.store');
+
+        Route::get('/looks/{look}/edit', [AdminLookController::class, 'edit'])
+            ->name('looks.edit');
+
+        Route::put('/looks/{look}', [AdminLookController::class, 'update'])
+            ->name('looks.update');
+
+        Route::delete('/looks/{look}', [AdminLookController::class, 'destroy'])
+            ->name('looks.destroy');
 
         // Logout Admin
         Route::post('/logout', [AdminAuthController::class, 'logout'])
