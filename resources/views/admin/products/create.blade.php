@@ -609,6 +609,32 @@
                                 @enderror
                             </div>
 
+                            {{-- COMPARE AT PRICE (HARGA CORET) --}}
+                            <div class="create-field">
+                                <label for="compare_at_price">
+                                    Harga Coret / Sebelum Diskon (Rp) <span>(opsional)</span>
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="compare_at_price"
+                                    name="compare_at_price"
+                                    value="{{ old('compare_at_price') }}"
+                                    placeholder="450000"
+                                    min="0"
+                                    max="9999999999.99"
+                                    step="0.01"
+                                >
+
+                                <small class="create-hint">
+                                    Isi lebih tinggi dari Harga Jual untuk menampilkan harga coret &amp; badge persen diskon otomatis.
+                                </small>
+
+                                @error('compare_at_price')
+                                    <span class="create-error">{{ $message }}</span>
+                                @enderror
+                            </div>
+
                             {{-- STOCK --}}
                             <div class="create-field">
                                 <label for="stock">Stok</label>

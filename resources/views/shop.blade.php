@@ -425,6 +425,8 @@
                             data-product-id="{{ $product->id }}"
                             data-product-name="{{ $product->name }}"
                             data-product-price="{{ (float) $product->price }}"
+                            data-product-compare-price="{{ $product->has_discount ? (float) $product->compare_at_price : '' }}"
+                            data-product-discount-percent="{{ $product->discount_percent ?? '' }}"
                             data-product-category="{{ $product->category ?? 'SPTRDITZ COLLECTION' }}"
                             data-product-description="{{ $product->description ?? '' }}"
                             data-product-image="{{ $product->image_url ?? '' }}"
@@ -444,7 +446,15 @@
 
                             <span class="shop-3d-card-cat">{{ strtoupper($product->category ?? 'COLLECTION') }}</span>
                             <h3 class="shop-3d-card-title">{{ $product->name }}</h3>
-                            <span class="shop-3d-card-price">Rp{{ number_format((float) $product->price, 0, ',', '.') }}</span>
+                            <div class="price-stack price-stack--center" style="margin-bottom: 10px;">
+                                @if ($product->has_discount)
+                                    <div class="price-compare-row">
+                                        <span class="price-compare">Rp{{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</span>
+                                        <span class="price-discount-badge">-{{ $product->discount_percent }}%</span>
+                                    </div>
+                                @endif
+                                <span class="shop-3d-card-price price-current" style="margin:0;">Rp{{ number_format((float) $product->price, 0, ',', '.') }}</span>
+                            </div>
                             <span class="shop-3d-card-cta">Zoom &amp; Inspect</span>
                         </article>
                     @endforeach
@@ -528,9 +538,17 @@
                                 <p>{{ strtoupper($product->category ?? 'SPTRDITZ COLLECTION') }}</p>
                             </div>
 
-                            <span>
-                                Rp{{ number_format((float) $product->price, 0, ',', '.') }}
-                            </span>
+                            <div class="price-stack" style="align-items: flex-end;">
+                                @if ($product->has_discount)
+                                    <div class="price-compare-row">
+                                        <span class="price-compare">Rp{{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</span>
+                                        <span class="price-discount-badge">-{{ $product->discount_percent }}%</span>
+                                    </div>
+                                @endif
+                                <span class="price-current">
+                                    Rp{{ number_format((float) $product->price, 0, ',', '.') }}
+                                </span>
+                            </div>
                         </div>
                     </a>
                 @empty
@@ -784,7 +802,13 @@
             <div class="shop-zoom-info">
                 <span class="shop-zoom-kicker" data-shop-zoom-kicker>COLLECTION • 3D SHOWCASE</span>
                 <h2 id="shop-zoom-title" class="shop-zoom-title" data-shop-zoom-title>Product Name</h2>
-                <p class="shop-zoom-price" data-shop-zoom-price>Rp0</p>
+                <div class="price-stack price-stack--lg">
+                    <div class="price-compare-row" data-shop-zoom-compare-row hidden>
+                        <span class="price-compare" data-shop-zoom-compare></span>
+                        <span class="price-discount-badge" data-shop-zoom-badge></span>
+                    </div>
+                    <p class="shop-zoom-price price-current" data-shop-zoom-price style="margin:0;">Rp0</p>
+                </div>
                 <p class="shop-zoom-desc" data-shop-zoom-desc></p>
 
                 <div>

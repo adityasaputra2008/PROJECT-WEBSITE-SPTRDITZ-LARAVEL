@@ -32,6 +32,9 @@ export function initShopCarousel3d() {
     const kickerEl = modal?.querySelector('[data-shop-zoom-kicker]');
     const titleEl = modal?.querySelector('[data-shop-zoom-title]');
     const priceEl = modal?.querySelector('[data-shop-zoom-price]');
+    const compareRowEl = modal?.querySelector('[data-shop-zoom-compare-row]');
+    const compareEl = modal?.querySelector('[data-shop-zoom-compare]');
+    const badgeEl = modal?.querySelector('[data-shop-zoom-badge]');
     const descEl = modal?.querySelector('[data-shop-zoom-desc]');
     const sizeButtons = Array.from(modal?.querySelectorAll('[data-shop-zoom-size]') || []);
     const addBtn = modal?.querySelector('[data-shop-zoom-add]');
@@ -156,6 +159,17 @@ export function initShopCarousel3d() {
         if (kickerEl) kickerEl.textContent = `${category.toUpperCase()} • 3D SHOWCASE`;
         if (titleEl) titleEl.textContent = name;
         if (priceEl) priceEl.textContent = formatRupiah(price);
+        const comparePrice = Number(card.dataset.productComparePrice || 0);
+        const discountPct = Number(card.dataset.productDiscountPercent || 0);
+        if (compareRowEl && compareEl && badgeEl) {
+            if (comparePrice > price && discountPct > 0) {
+                compareEl.textContent = formatRupiah(comparePrice);
+                badgeEl.textContent = '-' + discountPct + '%';
+                compareRowEl.hidden = false;
+            } else {
+                compareRowEl.hidden = true;
+            }
+        }
         if (descEl) descEl.textContent = description || 'Contemporary SPTRDITZ streetwear piece.';
         if (detailLink && isSafeUrl(detailUrl)) {
             detailLink.href = detailUrl;

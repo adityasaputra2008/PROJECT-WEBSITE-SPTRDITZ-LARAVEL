@@ -166,12 +166,25 @@
                 {{ $product->name }}
             </h1>
 
-            <p
-                class="product-detail-price"
-                id="product-detail-price"
-            >
-                Rp{{ number_format((float) $product->price, 0, ',', '.') }}
-            </p>
+            <div class="price-stack price-stack--lg" style="margin-bottom: 18px;">
+                @if ($product->has_discount)
+                    <div class="price-compare-row">
+                        <span class="price-compare">
+                            Rp{{ number_format((float) $product->compare_at_price, 0, ',', '.') }}
+                        </span>
+                        <span class="price-discount-badge">
+                            -{{ $product->discount_percent }}%
+                        </span>
+                    </div>
+                @endif
+                <p
+                    class="product-detail-price price-current"
+                    id="product-detail-price"
+                    style="margin: 0;"
+                >
+                    Rp{{ number_format((float) $product->price, 0, ',', '.') }}
+                </p>
+            </div>
 
             <div class="product-detail-divider"></div>
 

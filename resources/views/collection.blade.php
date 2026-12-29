@@ -78,6 +78,8 @@
                                     data-product-name="{{ $product->name }}"
                                     data-product-slug="{{ $product->slug }}"
                                     data-product-price="{{ (float) $product->price }}"
+                                    data-product-compare-price="{{ $product->has_discount ? (float) $product->compare_at_price : '' }}"
+                                    data-product-discount-percent="{{ $product->discount_percent ?? '' }}"
                                     data-product-description="{{ $product->description ?? '' }}"
                                     data-product-category="{{ $product->category ?? 'COLLECTION' }}"
                                     data-product-color="{{ $product->color ?? '' }}"
@@ -104,6 +106,12 @@
                                     {{-- Price Tag on Hanger --}}
                                     <div class="rail-price-tag" aria-hidden="true">
                                         <span class="rail-tag-code">{{ $articleCode }}</span>
+                                        @if ($product->has_discount)
+                                            <div class="rail-tag-compare-row">
+                                                <span class="rail-tag-compare">Rp{{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</span>
+                                                <span class="rail-tag-off">-{{ $product->discount_percent }}%</span>
+                                            </div>
+                                        @endif
                                         <span class="rail-tag-price">Rp{{ number_format((float) $product->price, 0, ',', '.') }}</span>
                                     </div>
 
@@ -341,7 +349,13 @@
         <div class="rail-focus-details">
             <span class="rail-focus-kicker" data-rail-focus-kicker>ART.01 / BOXY-TEES</span>
             <h2 id="rail-focus-title" class="rail-focus-title" data-rail-focus-title>Product Name</h2>
-            <p class="rail-focus-price" data-rail-focus-price>Rp0</p>
+            <div class="price-stack price-stack--lg">
+                <div class="price-compare-row" data-rail-focus-compare-row hidden>
+                    <span class="price-compare" data-rail-focus-compare></span>
+                    <span class="price-discount-badge" data-rail-focus-badge></span>
+                </div>
+                <p class="rail-focus-price price-current" data-rail-focus-price style="margin:0;">Rp0</p>
+            </div>
             <p class="rail-focus-desc" data-rail-focus-desc></p>
 
             <div data-rail-focus-tags-wrap>

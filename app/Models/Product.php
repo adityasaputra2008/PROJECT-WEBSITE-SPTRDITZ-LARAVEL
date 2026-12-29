@@ -15,6 +15,7 @@ class Product extends Model
         'slug',
         'description',
         'price',
+        'compare_at_price',
         'category',
         'color',
         'image',
@@ -29,6 +30,7 @@ class Product extends Model
     {
         return [
             'price' => 'decimal:2',
+            'compare_at_price' => 'decimal:2',
             'material_tags' => 'array',
             'stock' => 'integer',
             'is_active' => 'boolean',
@@ -40,6 +42,25 @@ class Product extends Model
         return $this->belongsToMany(Look::class, 'look_product')
             ->withPivot('sort_order')
             ->withTimestamps();
+    }
+
+    public function getHasDiscountAttribute(): bool
+    {
+        return $this->compare_at_price !== null
+            && (float) $this->compare_at_price > (float) $this->price
+            && (float) $this->price > 0;
+    }
+
+    public function getDiscountPercentAttribute(): ?int
+    {
+        if (! $this->has_discount) {
+            return null;
+        }
+
+        $compare = (float) $this->compare_at_price;
+        $selling = (float) $this->price;
+
+        return (int) max(1, min(99, round((1 - ($selling / $compare)) * 100)));
     }
 
     public function getImageUrlAttribute(): ?string

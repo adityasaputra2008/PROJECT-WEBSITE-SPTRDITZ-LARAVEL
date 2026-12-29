@@ -40,6 +40,9 @@ export function initClothingRail() {
     const kickerEl = modal?.querySelector('[data-rail-focus-kicker]');
     const titleEl = modal?.querySelector('[data-rail-focus-title]');
     const priceEl = modal?.querySelector('[data-rail-focus-price]');
+    const compareRowEl = modal?.querySelector('[data-rail-focus-compare-row]');
+    const compareEl = modal?.querySelector('[data-rail-focus-compare]');
+    const badgeEl = modal?.querySelector('[data-rail-focus-badge]');
     const descEl = modal?.querySelector('[data-rail-focus-desc]');
     const tagsWrap = modal?.querySelector('[data-rail-focus-tags-wrap]');
     const tagsContainer = modal?.querySelector('[data-rail-focus-tags]');
@@ -399,6 +402,17 @@ export function initClothingRail() {
         }
         if (titleEl) titleEl.textContent = name;
         if (priceEl) priceEl.textContent = formatRupiah(price);
+        const comparePrice = Number(hanger.dataset.productComparePrice || 0);
+        const discountPct = Number(hanger.dataset.productDiscountPercent || 0);
+        if (compareRowEl && compareEl && badgeEl) {
+            if (comparePrice > Number(price) && discountPct > 0) {
+                compareEl.textContent = formatRupiah(comparePrice);
+                badgeEl.textContent = '-' + discountPct + '%';
+                compareRowEl.hidden = false;
+            } else {
+                compareRowEl.hidden = true;
+            }
+        }
         if (descEl) descEl.textContent = description;
         if (detailLink) detailLink.setAttribute('href', detailUrl);
 

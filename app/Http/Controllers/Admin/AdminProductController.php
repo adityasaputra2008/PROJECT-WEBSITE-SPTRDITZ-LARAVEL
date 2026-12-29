@@ -159,6 +159,7 @@ class AdminProductController extends Controller
             ],
             'description' => ['nullable', 'string', 'max:10000'],
             'price' => ['required', 'numeric', 'min:0', 'max:9999999999.99'],
+            'compare_at_price' => ['nullable', 'numeric', 'min:0', 'max:9999999999.99'],
             'category' => ['nullable', 'string', 'max:255'],
             'color' => ['nullable', 'string', 'max:255'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
