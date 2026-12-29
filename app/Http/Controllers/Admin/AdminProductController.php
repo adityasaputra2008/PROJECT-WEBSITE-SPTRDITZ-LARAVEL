@@ -64,6 +64,8 @@ class AdminProductController extends Controller
         );
 
         $validated['is_active'] = $request->boolean('is_active');
+        $validated['is_new'] = $request->boolean('is_new');
+        $validated['tier_label'] = trim((string) ($validated['tier_label'] ?? '')) !== '' ? trim((string) $validated['tier_label']) : null;
         $validated['material_tags'] = $this->parseMaterialTags($validated['material_tags'] ?? null);
 
         if ($request->hasFile('image')) {
@@ -100,6 +102,8 @@ class AdminProductController extends Controller
         );
 
         $validated['is_active'] = $request->boolean('is_active');
+        $validated['is_new'] = $request->boolean('is_new');
+        $validated['tier_label'] = trim((string) ($validated['tier_label'] ?? '')) !== '' ? trim((string) $validated['tier_label']) : null;
         $validated['material_tags'] = $this->parseMaterialTags($validated['material_tags'] ?? null);
 
         if ($request->hasFile('image')) {
@@ -160,6 +164,8 @@ class AdminProductController extends Controller
             'description' => ['nullable', 'string', 'max:10000'],
             'price' => ['required', 'numeric', 'min:0', 'max:9999999999.99'],
             'compare_at_price' => ['nullable', 'numeric', 'min:0', 'max:9999999999.99'],
+            'tier_label' => ['nullable', 'string', Rule::in(array_keys(Product::TIER_LABELS))],
+            'is_new' => ['nullable', 'boolean'],
             'category' => ['nullable', 'string', 'max:255'],
             'color' => ['nullable', 'string', 'max:255'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],

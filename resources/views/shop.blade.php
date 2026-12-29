@@ -444,6 +444,7 @@
                                 @endif
                             </div>
 
+                            <x-product-badges :product="$product" :compact="true" style="margin-bottom: 8px;" />
                             <span class="shop-3d-card-cat">{{ strtoupper($product->category ?? 'COLLECTION') }}</span>
                             <h3 class="shop-3d-card-title">{{ $product->name }}</h3>
                             <div class="price-stack price-stack--center" style="margin-bottom: 10px;">
@@ -534,6 +535,7 @@
 
                         <div class="shop-product-info">
                             <div>
+                                <x-product-badges :product="$product" style="margin-bottom: 6px;" />
                                 <h3>{{ $product->name }}</h3>
                                 <p>{{ strtoupper($product->category ?? 'SPTRDITZ COLLECTION') }}</p>
                             </div>

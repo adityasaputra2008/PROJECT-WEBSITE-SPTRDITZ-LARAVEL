@@ -142,6 +142,7 @@
         }
 
         .create-field input:not([type="file"]),
+        .create-field select,
         .create-field textarea {
             display: block;
             width: 100%;
@@ -679,6 +680,21 @@
                                 @enderror
                             </div>
 
+                            {{-- TIER LABEL --}}
+                            <div class="create-field">
+                                <label for="tier_label">
+                                    Label Kelas / Edisi Produk <span>(opsional)</span>
+                                </label>
+                                <select id="tier_label" name="tier_label">
+                                    <option value="">Standard (Tanpa Label)</option>
+                                    <option value="premium" @selected(old('tier_label', $product->tier_label) === 'premium')>PREMIUM</option>
+                                    <option value="limited" @selected(old('tier_label', $product->tier_label) === 'limited')>LIMITED EDITION</option>
+                                    <option value="exclusive" @selected(old('tier_label', $product->tier_label) === 'exclusive')>EXCLUSIVE</option>
+                                </select>
+                                <small class="create-hint">Biarkan Standard jika tidak perlu label khusus.</small>
+                                @error('tier_label')<span class="create-error">{{ $message }}</span>@enderror
+                            </div>
+
                             {{-- CATEGORY --}}
                             <div class="create-field">
                                 <label for="category">
@@ -883,6 +899,15 @@
                                 @enderror
                             </div>
 
+                        </div>
+
+                        {{-- NEW PRODUCT LABEL --}}
+                        <div class="create-checkbox">
+                            <input type="checkbox" id="is_new" name="is_new" value="1" @checked((bool) old('is_new', $product->is_new))>
+                            <label for="is_new">
+                                <strong>Label Produk Baru (NEW)</strong>
+                                <small>Tampilkan badge NEW pada kartu produk &amp; halaman detail.</small>
+                            </label>
                         </div>
 
                         {{-- ACTIVE STATUS --}}

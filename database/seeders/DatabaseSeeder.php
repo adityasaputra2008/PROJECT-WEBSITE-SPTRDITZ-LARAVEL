@@ -45,6 +45,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'SPTRDITZ Cyber Chrome Blue Boxy Tee (Drop 01)',
                 'slug' => 'sptrditz-cyber-chrome-blue-boxy-tee',
+                'tier_label' => 'limited',
+                'is_new' => true,
                 'description' => 'Article 001 flagship heavyweight boxy tee featuring metallic blue-chrome cyber typography on the chest and vertical sigil artwork on the back.',
                 'price' => 225000,
                 'compare_at_price' => 450000,
@@ -60,6 +62,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'SPTRDITZ Flame Cyber Longsleeve',
                 'slug' => 'sptrditz-flame-cyber-longsleeve',
+                'tier_label' => 'premium',
+                'is_new' => true,
                 'description' => 'Heavyweight black longsleeve with Y2K metallic SPTRDITZ chest graphic and twin flame-star prints down both sleeves.',
                 'price' => 265000,
                 'compare_at_price' => 495000,
@@ -75,6 +79,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'SPTRDITZ Graffiti Pink Longsleeve',
                 'slug' => 'sptrditz-graffiti-pink-longsleeve',
+                'tier_label' => 'premium',
+                'is_new' => false,
                 'description' => 'Statement oversized longsleeve featuring bold neon pink graffiti lettering and distressed star accents across the chest.',
                 'price' => 265000,
                 'compare_at_price' => 495000,
@@ -165,6 +171,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'SPTRDITZ Metal Skull Boxy Tee',
                 'slug' => 'sptrditz-metal-skull-boxy-tee',
+                'tier_label' => 'exclusive',
+                'is_new' => true,
                 'description' => 'Dark metal-inspired boxy tee displaying a crowned skull sigil and silver-to-crimson gradient SPTRDITZ crest.',
                 'price' => 210000,
                 'compare_at_price' => 420000,
@@ -180,6 +188,8 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'SPTRDITZ Crimson Sigil Boxy Tee',
                 'slug' => 'sptrditz-crimson-sigil-boxy-tee',
+                'tier_label' => 'limited',
+                'is_new' => false,
                 'description' => 'Heavyweight black boxy tee with sharp blood-red cyber-metal SPTRDITZ sigil typography.',
                 'price' => 210000,
                 'compare_at_price' => 420000,
@@ -189,7 +199,7 @@ class DatabaseSeeder extends Seeder
                 'image_back' => null,
                 'model_3d' => null,
                 'material_tags' => ['cotton-280gsm', 'boxy-fit', 'plastisol-print'],
-                'stock' => 24,
+                'stock' => 3,
                 'is_active' => true,
             ],
             [

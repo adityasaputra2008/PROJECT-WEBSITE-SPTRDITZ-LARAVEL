@@ -136,6 +136,7 @@
                                     </div>
 
                                     <div class="rail-garment-meta">
+                                        <x-product-badges :product="$product" :compact="true" style="margin-bottom: 6px;" />
                                         <h3 class="rail-garment-name">{{ $product->name }}</h3>
                                         <div class="rail-garment-badges">
                                             @if ($product->image_back_url)
@@ -192,6 +193,7 @@
                         </div>
 
                         <div class="collection-product-info">
+                            <x-product-badges :product="$product" style="margin-bottom: 8px;" />
                             <h3>{{ $product->name }}</h3>
                             <p>Rp{{ number_format((float) $product->price, 0, ',', '.') }}</p>
                         </div>

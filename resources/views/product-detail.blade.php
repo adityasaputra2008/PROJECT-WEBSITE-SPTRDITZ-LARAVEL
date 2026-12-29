@@ -162,6 +162,8 @@
                 {{ strtoupper($product->category ?? 'SPTRDITZ COLLECTION') }}
             </p>
 
+            <x-product-badges :product="$product" style="margin-bottom: 12px;" />
+
             <h1 id="product-detail-title">
                 {{ $product->name }}
             </h1>
@@ -284,8 +286,9 @@
             <button
                 type="button"
                 class="add-to-cart"
+                @disabled($product->stock <= 0)
             >
-                ADD TO CART
+                {{ $product->stock <= 0 ? 'STOK HABIS' : 'ADD TO CART' }}
             </button>
 
         </div>

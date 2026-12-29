@@ -594,11 +594,21 @@
                             </div>
                         @endif
 
+                        <x-product-badges :product="$product" style="margin-top: 10px; margin-bottom: 6px;" />
+
                         <h3>{{ strtoupper($product->name) }}</h3>
 
-                        <p>
-                            Rp{{ number_format((float) $product->price, 0, ',', '.') }}
-                        </p>
+                        <div class="price-stack" style="margin-top: 4px;">
+                            @if ($product->has_discount)
+                                <div class="price-compare-row">
+                                    <span class="price-compare">Rp{{ number_format((float) $product->compare_at_price, 0, ',', '.') }}</span>
+                                    <span class="price-discount-badge">-{{ $product->discount_percent }}%</span>
+                                </div>
+                            @endif
+                            <p class="price-current" style="margin: 0;">
+                                Rp{{ number_format((float) $product->price, 0, ',', '.') }}
+                            </p>
+                        </div>
                     </a>
                 @empty
                     <p class="product-empty-message">
