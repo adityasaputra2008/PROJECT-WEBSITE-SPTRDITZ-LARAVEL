@@ -69,9 +69,12 @@
 
         <a
             href="{{ route('cart') }}"
+            class="nav-cart-trigger"
+            data-cart-drawer-open
             @if(request()->routeIs('cart')) aria-current="page" @endif
         >
-            Cart
+            <span>Cart</span>
+            <span class="nav-cart-badge" data-cart-count>0</span>
         </a>
     </div>
 
@@ -139,11 +142,74 @@
 
             <a
                 href="{{ route('cart') }}"
+                class="nav-cart-trigger"
+                data-cart-drawer-open
                 @if(request()->routeIs('cart')) aria-current="page" @endif
             >
-                Cart
+                <span>Cart</span>
+                <span class="nav-cart-badge" data-cart-count>0</span>
             </a>
         </div>
     </nav>
 
 </header>
+
+{{-- =========================================================
+     SLIDE-OVER CART DRAWER (SYNCED WITH /cart)
+========================================================== --}}
+<div
+    class="cart-drawer-root"
+    data-cart-drawer-root
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="cart-drawer-heading"
+>
+    <div class="cart-drawer-backdrop" data-cart-drawer-backdrop></div>
+
+    <aside class="cart-drawer-panel" data-cart-drawer-panel>
+        <div class="cart-drawer-header">
+            <div class="cart-drawer-title-wrap">
+                <h2 id="cart-drawer-heading" class="cart-drawer-title">YOUR BAG</h2>
+                <span class="cart-drawer-count" data-cart-drawer-count>0 ITEMS</span>
+            </div>
+
+            <button
+                type="button"
+                class="cart-drawer-close"
+                data-cart-drawer-close
+                aria-label="Tutup keranjang"
+            >
+                ✕ Close
+            </button>
+        </div>
+
+        <div class="cart-drawer-body">
+            <div class="cart-drawer-empty" data-cart-drawer-empty>
+                <strong>YOUR BAG IS EMPTY</strong>
+                <p>Tambahkan artikel SPTRDITZ favoritmu dari Clothing Rail atau halaman produk.</p>
+                <a href="{{ route('collection') }}" class="cart-drawer-empty-cta">
+                    Explore Drop 01
+                </a>
+            </div>
+
+            <div data-cart-drawer-items></div>
+        </div>
+
+        <div class="cart-drawer-footer">
+            <div class="cart-drawer-summary-row">
+                <span>TOTAL</span>
+                <span class="cart-drawer-total-price" data-cart-drawer-total>Rp0</span>
+            </div>
+
+            <div class="cart-drawer-actions">
+                <a href="{{ route('cart') }}" class="cart-drawer-btn cart-drawer-btn--secondary">
+                    View Cart
+                </a>
+                <a href="{{ route('cart') }}#checkout-button" class="cart-drawer-btn cart-drawer-btn--primary">
+                    Checkout
+                </a>
+            </div>
+        </div>
+    </aside>
+</div>

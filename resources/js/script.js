@@ -143,6 +143,10 @@ document.addEventListener("DOMContentLoaded", () => {
             "cart",
             JSON.stringify(cart)
         );
+
+        window.dispatchEvent(
+            new CustomEvent("sptrditz:cart-updated", { detail: { items: cart } })
+        );
     };
 
     const prefersReducedMotion = () => {
@@ -632,6 +636,10 @@ renderProductDetail();
                     "PRODUCT ADDED TO CART"
                 );
 
+                window.dispatchEvent(
+                    new CustomEvent("sptrditz:cart-open")
+                );
+
                 if (
                     !prefersReducedMotion()
                 ) {
@@ -911,6 +919,17 @@ renderProductDetail();
     };
 
     renderCart();
+
+    let isSyncingCartPage = false;
+    window.addEventListener("sptrditz:cart-updated", () => {
+        if (isSyncingCartPage) {
+            return;
+        }
+        isSyncingCartPage = true;
+        renderCart();
+        updateCartCount(false);
+        isSyncingCartPage = false;
+    });
 
     /* =========================================================
        CART CONTROLS

@@ -1,0 +1,691 @@
+/* =========================================================
+   SPTRDITZ — INTERACTIVE 3D CLOTHING RAIL & FOCUS STAGE
+   ========================================================= */
+
+.rail-section {
+    position: relative;
+    padding: 28px 0 72px;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.rail-toolbar {
+    max-width: 1400px;
+    margin: 0 auto 28px;
+    padding: 0 clamp(20px, 4vw, 56px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.rail-toolbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.rail-count-pill {
+    padding: 4px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.rail-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rail-mode-toggle {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.rail-mode-btn {
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.rail-mode-btn.is-active {
+    background: #ffffff;
+    color: #0b0b0c;
+}
+
+.rail-nav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rail-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.45);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   CHROME HORIZONTAL RAIL STRUCTURE
+   ========================================================= */
+
+.rail-stage {
+    position: relative;
+    width: 100%;
+    padding-top: 28px;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.rail-stage.is-dragging {
+    cursor: grabbing;
+}
+
+/* Metallic Chrome Pole */
+.rail-bar {
+    position: relative;
+    height: 14px;
+    width: 100%;
+    background: linear-gradient(
+        180deg,
+        #3a3d42 0%,
+        #d8dde4 22%,
+        #ffffff 40%,
+        #8a9099 64%,
+        #222428 100%
+    );
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    z-index: 3;
+}
+
+.rail-bar::before,
+.rail-bar::after {
+    content: "";
+    position: absolute;
+    top: -28px;
+    width: 10px;
+    height: 34px;
+    background: linear-gradient(90deg, #25272b, #c2c8d1, #383b42);
+    border-radius: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.rail-bar::before {
+    left: clamp(20px, 5vw, 72px);
+}
+
+.rail-bar::after {
+    right: clamp(20px, 5vw, 72px);
+}
+
+/* Viewport & Track */
+.rail-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 0 0 36px;
+    perspective: 1200px;
+}
+
+.rail-track {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(18px, 2.8vw, 40px);
+    padding: 0 clamp(32px, 8vw, 120px);
+    width: max-content;
+    will-change: transform;
+}
+
+/* =========================================================
+   HANGER + PRICE TAG + GARMENT ITEM
+   ========================================================= */
+
+.rail-hanger {
+    position: relative;
+    width: clamp(220px, 23vw, 290px);
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -12px;
+    transform-origin: top center;
+    will-change: transform;
+    cursor: pointer;
+    outline: none;
+}
+
+.rail-hanger:focus-visible .rail-garment-wrap {
+    outline: 2px solid #ffffff;
+    outline-offset: 8px;
+    border-radius: 12px;
+}
+
+.rail-hook-svg {
+    width: 168px;
+    height: 68px;
+    display: block;
+    position: relative;
+    z-index: 4;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+}
+
+/* Price Tag Hanging on Hanger Neck */
+.rail-price-tag {
+    position: absolute;
+    top: 38px;
+    right: 26px;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 6px 10px 7px;
+    background: linear-gradient(155deg, #f5f6f8 0%, #d4d8df 100%);
+    color: #0d0e11;
+    border-radius: 3px 3px 6px 6px;
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transform: rotate(7deg);
+    transform-origin: top center;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.rail-price-tag::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    width: 1px;
+    height: 13px;
+    background: rgba(255, 255, 255, 0.7);
+    transform: translateX(-50%);
+}
+
+.rail-price-tag::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #1b1d22;
+    transform: translateX(-50%);
+}
+
+.rail-hanger:hover .rail-price-tag {
+    transform: rotate(-4deg) translateY(2px);
+}
+
+.rail-tag-code {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #555963;
+    margin-top: 3px;
+}
+
+.rail-tag-price {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #0b0c0f;
+    white-space: nowrap;
+}
+
+/* Garment Image Wrapper */
+.rail-garment-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin-top: -26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transition: filter 0.35s ease;
+}
+
+.rail-garment-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.68));
+    transition: filter 0.3s ease;
+}
+
+.rail-hanger:hover .rail-garment-img {
+    filter: drop-shadow(0 30px 38px rgba(120, 170, 255, 0.22))
+        drop-shadow(0 22px 28px rgba(0, 0, 0, 0.78));
+}
+
+.rail-garment-meta {
+    margin-top: 6px;
+    text-align: center;
+    width: 100%;
+    padding: 0 8px;
+}
+
+.rail-garment-name {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.4;
+}
+
+.rail-garment-badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.rail-mini-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.rail-mini-badge.is-highlight {
+    border-color: rgba(120, 185, 255, 0.5);
+    color: #bfe0ff;
+    background: rgba(56, 132, 255, 0.14);
+}
+
+.rail-hint-bar {
+    max-width: 1400px;
+    margin: 4px auto 0;
+    padding: 0 clamp(20px, 4vw, 56px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.rail-progress-track {
+    flex: 1;
+    max-width: 220px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.rail-progress-fill {
+    height: 100%;
+    width: 28%;
+    background: linear-gradient(90deg, #8b95a5, #ffffff);
+    border-radius: 999px;
+    transform-origin: left center;
+    will-change: transform;
+}
+
+/* Grid Fallback Toggle Visibility */
+.rail-grid-wrapper[hidden],
+.rail-stage-wrapper[hidden] {
+    display: none;
+}
+
+/* =========================================================
+   CLICK-TO-FOCUS 3D INSPECTION OVERLAY
+   ========================================================= */
+
+.rail-focus-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 3vw, 40px);
+    background: rgba(6, 7, 10, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.rail-focus-modal.is-open {
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.rail-focus-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 1060px;
+    max-height: 92vh;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(20px, 3.5vw, 48px);
+    padding: clamp(22px, 3.5vw, 42px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 26% 35%, rgba(120, 175, 255, 0.14), transparent 55%),
+        linear-gradient(145deg, #13151a 0%, #090a0d 100%);
+    box-shadow: 0 36px 90px rgba(0, 0, 0, 0.82);
+    color: #f4f4f6;
+}
+
+.rail-focus-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.rail-focus-close:hover {
+    background: #ffffff;
+    color: #0b0b0c;
+    border-color: #ffffff;
+}
+
+/* 3D Flip Viewer Column */
+.rail-focus-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.rail-flip-scene {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 4 / 5;
+    perspective: 1400px;
+}
+
+.rail-flip-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.rail-flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px;
+}
+
+.rail-flip-face--back {
+    transform: rotateY(180deg);
+}
+
+.rail-flip-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.72));
+}
+
+.rail-back-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 28px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.rail-back-fallback strong {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.rail-back-fallback small {
+    font-size: 11px;
+    line-height: 1.6;
+    max-width: 240px;
+}
+
+.rail-side-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.rail-side-btn {
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.rail-side-btn.is-active {
+    background: #ffffff;
+    color: #0b0b0c;
+}
+
+/* Focus Details Column */
+.rail-focus-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 12px;
+}
+
+.rail-focus-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.52);
+}
+
+.rail-focus-title {
+    margin: 0;
+    font-size: clamp(22px, 2.5vw, 32px);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.rail-focus-price {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #d6e6ff;
+    letter-spacing: 0.02em;
+}
+
+.rail-focus-desc {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.74);
+}
+
+.rail-focus-tags-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.48);
+    margin-bottom: 8px;
+    display: block;
+}
+
+.rail-focus-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rail-material-chip {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+    color: #e6ebf5;
+}
+
+.rail-focus-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.rail-focus-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0b0b0c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.rail-focus-cta:hover {
+    background: #dce7ff;
+    transform: translateY(-1px);
+}
+
+.rail-focus-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: transparent;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.rail-focus-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 860px) {
+    .rail-focus-dialog {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 58px;
+    }
+
+    .rail-flip-scene {
+        max-width: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rail-hanger,
+    .rail-price-tag,
+    .rail-flip-card {
+        transition: none !important;
+    }
+}
+.rail-back-fallback[hidden],
+.rail-flip-face img[hidden] {
+    display: none !important;
+}
+
