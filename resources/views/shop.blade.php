@@ -364,6 +364,98 @@
              PRODUCT COLLECTION
         ====================================================== -->
 
+        <!-- =====================================================
+             3D DEPTH PRODUCT CAROUSEL (HORIZONTAL PERSPECTIVE)
+        ====================================================== -->
+        @if ($products->isNotEmpty())
+            @php
+                $dynamicCategories = $products
+                    ->pluck('category')
+                    ->filter()
+                    ->map(static fn ($c) => \Illuminate\Support\Str::slug((string) $c))
+                    ->unique()
+                    ->values();
+            @endphp
+
+            <section class="shop-3d-section" data-shop-carousel-3d>
+                <div class="shop-3d-header">
+                    <div>
+                        <p class="shop-3d-kicker">SPTRDITZ / 3D PERSPECTIVE SHOWCASE</p>
+                        <h2>3D DEPTH ARCHIVE.</h2>
+                    </div>
+
+                    <div class="shop-3d-controls-row">
+                        <div class="shop-3d-cat-pills" role="group" aria-label="Filter kategori 3D carousel">
+                            <button type="button" class="shop-3d-cat-btn is-active" data-shop-3d-cat="all" aria-pressed="true">
+                                All
+                            </button>
+                            <button type="button" class="shop-3d-cat-btn" data-shop-3d-cat="limited" aria-pressed="false">
+                                Limited / Drop 01
+                            </button>
+                            @foreach ($dynamicCategories as $catSlug)
+                                <button type="button" class="shop-3d-cat-btn" data-shop-3d-cat="{{ $catSlug }}" aria-pressed="false">
+                                    {{ strtoupper(str_replace('-', ' ', $catSlug)) }}
+                                </button>
+                            @endforeach
+                        </div>
+
+                        <button type="button" class="shop-3d-nav-btn" data-shop-3d-prev aria-label="Produk sebelumnya">←</button>
+                        <button type="button" class="shop-3d-nav-btn" data-shop-3d-next aria-label="Produk berikutnya">→</button>
+                    </div>
+                </div>
+
+                <div class="shop-3d-stage" aria-label="3D Depth Product Carousel">
+                    @foreach ($products as $product)
+                        @php
+                            $catSlug = \Illuminate\Support\Str::slug((string) ($product->category ?? 'other'));
+                            $tagsArr = is_array($product->material_tags) ? $product->material_tags : [];
+                            $isLimited = in_array('drop-01', $tagsArr, true)
+                                || str_contains(strtolower($product->name), 'drop 01')
+                                || in_array($catSlug, ['accessories', 'footwear', 'limited', 'longsleeves'], true);
+                        @endphp
+
+                        <article
+                            class="shop-3d-card {{ $loop->first ? 'is-active' : '' }}"
+                            tabindex="0"
+                            role="button"
+                            aria-label="Inspect {{ $product->name }}"
+                            data-shop-3d-card
+                            data-card-category="{{ $catSlug }}"
+                            data-card-limited="{{ $isLimited ? 'true' : 'false' }}"
+                            data-product-id="{{ $product->id }}"
+                            data-product-name="{{ $product->name }}"
+                            data-product-price="{{ (float) $product->price }}"
+                            data-product-category="{{ $product->category ?? 'SPTRDITZ COLLECTION' }}"
+                            data-product-description="{{ $product->description ?? '' }}"
+                            data-product-image="{{ $product->image_url ?? '' }}"
+                            data-product-image-back="{{ $product->image_back_url ?? '' }}"
+                            data-product-url="{{ route('products.show', ['slug' => $product->slug]) }}"
+                        >
+                            <div class="shop-3d-card-img-wrap">
+                                @if ($product->image_url)
+                                    <img
+                                        src="{{ $product->image_url }}"
+                                        alt="{{ $product->name }}"
+                                        loading="lazy"
+                                        draggable="false"
+                                    >
+                                @endif
+                            </div>
+
+                            <span class="shop-3d-card-cat">{{ strtoupper($product->category ?? 'COLLECTION') }}</span>
+                            <h3 class="shop-3d-card-title">{{ $product->name }}</h3>
+                            <span class="shop-3d-card-price">Rp{{ number_format((float) $product->price, 0, ',', '.') }}</span>
+                            <span class="shop-3d-card-cta">Zoom &amp; Inspect</span>
+                        </article>
+                    @endforeach
+                </div>
+
+                <p class="shop-3d-footer-hint">
+                    CLICK SIDE ITEM TO BRING FORWARD • CLICK CENTER ITEM TO ZOOM &amp; ADD TO BAG
+                </p>
+            </section>
+        @endif
+
         <section class="shop-products-section">
 
 
@@ -666,6 +758,56 @@
 
     
 
+
+    {{-- SHOP 3D ZOOM DETAIL MODAL --}}
+    <div
+        class="shop-zoom-modal"
+        data-shop-zoom-modal
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="shop-zoom-title"
+    >
+        <div class="shop-zoom-dialog" data-shop-zoom-dialog>
+            <button type="button" class="shop-zoom-close" data-shop-zoom-close aria-label="Tutup preview produk">
+                ✕ Close
+            </button>
+
+            <div class="shop-zoom-gallery">
+                <div class="shop-zoom-main-stage">
+                    <img src="" alt="" class="shop-zoom-main-img" data-shop-zoom-main-img>
+                </div>
+
+                <div class="shop-zoom-thumbs" data-shop-zoom-thumbs aria-label="Pilih sudut gambar"></div>
+            </div>
+
+            <div class="shop-zoom-info">
+                <span class="shop-zoom-kicker" data-shop-zoom-kicker>COLLECTION • 3D SHOWCASE</span>
+                <h2 id="shop-zoom-title" class="shop-zoom-title" data-shop-zoom-title>Product Name</h2>
+                <p class="shop-zoom-price" data-shop-zoom-price>Rp0</p>
+                <p class="shop-zoom-desc" data-shop-zoom-desc></p>
+
+                <div>
+                    <span class="rail-focus-tags-label">Select Size</span>
+                    <div class="shop-zoom-sizes" role="group" aria-label="Pilih ukuran produk">
+                        <button type="button" class="shop-zoom-size-btn" data-shop-zoom-size="S" aria-pressed="false">S</button>
+                        <button type="button" class="shop-zoom-size-btn" data-shop-zoom-size="M" aria-pressed="false">M</button>
+                        <button type="button" class="shop-zoom-size-btn is-active" data-shop-zoom-size="L" aria-pressed="true">L</button>
+                        <button type="button" class="shop-zoom-size-btn" data-shop-zoom-size="XL" aria-pressed="false">XL</button>
+                    </div>
+                </div>
+
+                <div class="shop-zoom-actions">
+                    <button type="button" class="shop-zoom-add-btn" data-shop-zoom-add>
+                        Add to Bag
+                    </button>
+                    <a href="#" class="shop-zoom-link-btn" data-shop-zoom-link>
+                        Full Detail
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </body>
 

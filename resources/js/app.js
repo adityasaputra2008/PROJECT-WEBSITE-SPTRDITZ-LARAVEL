@@ -5,6 +5,7 @@ import { initHero3d } from './3d/hero-3d.js';
 import { initScrollytelling3d } from './3d/scrollytelling-3d.js';
 import { initClothingRail } from './3d/clothing-rail.js';
 import { initTryTheLook } from './3d/try-the-look.js';
+import { initShopCarousel3d } from './3d/shop-carousel-3d.js';
 import { initProductViewer } from './3d/product-viewer.js';
 import { initCartDrawer } from './cart/cart-drawer.js';
 
@@ -13,6 +14,7 @@ const bootInteractiveModules = () => {
     initCartDrawer();
     initClothingRail();
     initTryTheLook();
+    initShopCarousel3d();
     initProductViewer();
     initScrollytelling3d();
     initHero3d().catch(() => {
