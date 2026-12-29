@@ -1,24 +1,30 @@
 
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProductController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\ProductController;
+use App\Models\Product;
+use Illuminate\Support\Facades\Route;
 
 // ==========================================
 // HALAMAN WEBSITE
 // ==========================================
 
 Route::get('/', function () {
-    $products = \App\Models\Product::query()
+    $products = Product::query()
         ->where('is_active', true)
         ->latest()
         ->take(8)
         ->get();
 
-    return view('home', compact('products'));
+    $flagshipProduct = Product::query()
+        ->where('is_active', true)
+        ->orderByRaw("CASE WHEN model_3d IS NOT NULL AND model_3d != '' THEN 0 WHEN slug = 'sptrditz-cyber-chrome-blue-boxy-tee' THEN 1 ELSE 2 END")
+        ->first();
+
+    return view('home', compact('products', 'flagshipProduct'));
 })->name('home');
 
 Route::get('/shop', [ProductController::class, 'index'])
@@ -28,7 +34,7 @@ Route::get('/product-detail/{slug}', [ProductController::class, 'show'])
     ->name('products.show');
 
 Route::get('/collection', function () {
-    $products = \App\Models\Product::where('is_active', true)
+    $products = Product::where('is_active', true)
         ->latest()
         ->get();
 

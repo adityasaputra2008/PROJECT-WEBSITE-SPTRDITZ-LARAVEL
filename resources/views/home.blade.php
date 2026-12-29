@@ -207,6 +207,177 @@
 
 
         <!-- =====================================================
+             FLAGSHIP DROP 01 — DARK CINEMATIC 3D SCROLLYTELLING
+        ====================================================== -->
+
+        @php
+            $flagship = $flagshipProduct ?? $products->first();
+            $flagshipFront = $flagship?->image_url ?? asset('assets/products/sptrditz-cyber-chrome-blue-front.webp');
+            $flagshipBack = $flagship?->image_back_url ?? asset('assets/products/sptrditz-cyber-chrome-blue-back.webp');
+            $flagshipModel = $flagship?->model_3d_url ?? '';
+            $flagshipSlug = $flagship?->slug ?? 'sptrditz-cyber-chrome-blue-boxy-tee';
+            $flagshipName = $flagship?->name ?? 'SPTRDITZ Cyber Chrome Blue Boxy Tee (Drop 01)';
+        @endphp
+
+        <section
+            class="scrolly-section"
+            data-scrollytelling-3d
+            data-model-url="{{ $flagshipModel }}"
+            data-front-url="{{ $flagshipFront }}"
+            data-back-url="{{ $flagshipBack }}"
+        >
+            <div class="scrolly-header">
+                <div>
+                    <p class="scrolly-kicker">
+                        <span>DROP 01</span>
+                        <span>/</span>
+                        <span>3D FLAGSHIP SHOWCASE</span>
+                    </p>
+                    <h2>ENGINEERED FOR<br>THE NEW UNDERGROUND.</h2>
+                </div>
+
+                <p class="scrolly-header-sub">
+                    Scroll untuk memutar dan memperbesar detail 3D artikel unggulan Drop 01.
+                    Ganti varian warna secara real-time langsung di stage 3D.
+                </p>
+            </div>
+
+            <div class="scrolly-layout">
+
+                {{-- STICKY 3D CANVAS COLUMN --}}
+                <div class="scrolly-sticky-col">
+                    <div class="scrolly-stage-card" data-scrolly-stage>
+                        <div class="scrolly-stage-hud-top">
+                            <span class="scrolly-hud-pill">
+                                <span class="scrolly-hud-dot" data-scrolly-hud-dot aria-hidden="true"></span>
+                                <span data-scrolly-hud-label>DROP 01 • CYBER CHROME BLUE</span>
+                            </span>
+                            <span class="scrolly-progress-num" data-scrolly-progress>01 / 04</span>
+                        </div>
+
+                        <canvas class="scrolly-canvas" data-scrolly-canvas aria-hidden="true"></canvas>
+
+                        <img
+                            class="scrolly-fallback-img"
+                            data-scrolly-fallback-img
+                            src="{{ $flagshipFront }}"
+                            alt="{{ $flagshipName }}"
+                            loading="lazy"
+                        >
+
+                        {{-- REAL-TIME VARIANT / COLOR SWITCHER --}}
+                        <div class="scrolly-variant-dock">
+                            <span class="scrolly-variant-label">Variant / Finish</span>
+                            <div class="scrolly-variant-buttons" role="group" aria-label="Pilih varian warna 3D">
+                                <button
+                                    type="button"
+                                    class="scrolly-variant-btn is-active"
+                                    data-scrolly-variant
+                                    data-variant-name="Cyber Chrome Blue"
+                                    data-variant-color="#4ea3ff"
+                                    data-variant-front="{{ asset('assets/products/sptrditz-cyber-chrome-blue-front.webp') }}"
+                                    data-variant-back="{{ asset('assets/products/sptrditz-cyber-chrome-blue-back.webp') }}"
+                                    aria-pressed="true"
+                                >
+                                    <span class="scrolly-swatch" style="background: #4ea3ff;" aria-hidden="true"></span>
+                                    <span>Cyber Blue</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="scrolly-variant-btn"
+                                    data-scrolly-variant
+                                    data-variant-name="Crimson Sigil"
+                                    data-variant-color="#ff3b52"
+                                    data-variant-front="{{ asset('assets/products/sptrditz-crimson-sigil-boxy-tee-front.webp') }}"
+                                    data-variant-back="{{ asset('assets/products/sptrditz-crimson-sigil-boxy-tee-front.webp') }}"
+                                    aria-pressed="false"
+                                >
+                                    <span class="scrolly-swatch" style="background: #ff3b52;" aria-hidden="true"></span>
+                                    <span>Crimson</span>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="scrolly-variant-btn"
+                                    data-scrolly-variant
+                                    data-variant-name="Wired Purple"
+                                    data-variant-color="#9b5cff"
+                                    data-variant-front="{{ asset('assets/products/sptrditz-wired-for-chaos-boxy-tee-front.webp') }}"
+                                    data-variant-back="{{ asset('assets/products/sptrditz-wired-for-chaos-boxy-tee-front.webp') }}"
+                                    aria-pressed="false"
+                                >
+                                    <span class="scrolly-swatch" style="background: #9b5cff;" aria-hidden="true"></span>
+                                    <span>Wired Violet</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- SCROLL-SYNCED FEATURE HIGHLIGHTS --}}
+                <div class="scrolly-steps-col" data-scrolly-steps>
+
+                    <article class="scrolly-step is-active" data-scrolly-step>
+                        <span class="scrolly-step-index">01 / SILHOUETTE</span>
+                        <h3>Heavyweight 280GSM Boxy Cut</h3>
+                        <p>
+                            Dirancang dengan siluet drop-shoulder boxy yang tegas, kerah rib padat anti-melar,
+                            dan jatuhan kain yang terstruktur untuk proporsi streetwear modern.
+                        </p>
+                        <div class="scrolly-spec-list">
+                            <span class="scrolly-spec-chip">Cotton 280GSM</span>
+                            <span class="scrolly-spec-chip">Boxy Fit</span>
+                            <span class="scrolly-spec-chip">High-Density Rib</span>
+                        </div>
+                    </article>
+
+                    <article class="scrolly-step" data-scrolly-step>
+                        <span class="scrolly-step-index">02 / FRONT ARTWORK</span>
+                        <h3>Metallic Chrome Plastisol</h3>
+                        <p>
+                            Tipografi cyber-chrome SPTRDITZ dicetak dengan tinta plastisol high-definition
+                            berlapis untuk kilau tajam dan ketahanan warna maksimal saat dicuci berulang.
+                        </p>
+                        <div class="scrolly-spec-list">
+                            <span class="scrolly-spec-chip">Chrome Plastisol</span>
+                            <span class="scrolly-spec-chip">Sharp Detailing</span>
+                            <span class="scrolly-spec-chip">Anti-Crack Ink</span>
+                        </div>
+                    </article>
+
+                    <article class="scrolly-step" data-scrolly-step>
+                        <span class="scrolly-step-index">03 / BACK SIGIL</span>
+                        <h3>Vertical Cyber Back Emblem</h3>
+                        <p>
+                            Putar 180° untuk melihat komposisi sigil vertikal biru metalik di bagian punggung
+                            lengkap dengan emblem SD kecil di bawah kerah belakang.
+                        </p>
+                        <div class="scrolly-spec-list">
+                            <span class="scrolly-spec-chip">Full Back Sigil</span>
+                            <span class="scrolly-spec-chip">Neck SD Emblem</span>
+                            <span class="scrolly-spec-chip">360° Identity</span>
+                        </div>
+                    </article>
+
+                    <article class="scrolly-step" data-scrolly-step>
+                        <span class="scrolly-step-index">04 / DROP 01 ARCHIVE</span>
+                        <h3>{{ $flagshipName }}</h3>
+                        <p>
+                            Produksi terbatas Drop 01 SPTRDITZ COLLECTION. Eksplorasi detail lengkap,
+                            pilih ukuran favoritmu, atau lihat seluruh koleksi di Interactive 3D Clothing Rail.
+                        </p>
+                        <a href="{{ route('products.show', $flagshipSlug) }}" class="scrolly-cta-link">
+                            Inspect Flagship Product
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================
              CATEGORY
         ====================================================== -->
 
