@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\Look;
 use App\Models\Product;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -216,6 +217,68 @@ class DatabaseSeeder extends Seeder
                 ['slug' => $product['slug']],
                 $product
             );
+        }
+
+        // Seed curated "Try the Look" outfit bundles
+        $productsBySlug = Product::query()->get()->keyBy('slug');
+
+        $looks = [
+            [
+                'name' => 'Brutalist Cyber Fit 01',
+                'slug' => 'brutalist-cyber-fit-01',
+                'model_image' => 'hero-image.png',
+                'description' => 'Kombinasi flagship Drop 01 Cyber Chrome Blue bersama Flame Cyber Longsleeve untuk siluet streetwear berlapis.',
+                'is_active' => true,
+                'product_slugs' => [
+                    'sptrditz-cyber-chrome-blue-boxy-tee',
+                    'sptrditz-flame-cyber-longsleeve',
+                ],
+            ],
+            [
+                'name' => 'Underground Concrete Fit 02',
+                'slug' => 'underground-concrete-fit-02',
+                'model_image' => 'about-image.png',
+                'description' => 'Gaya monokrom urban dengan tipografi berani Underground Subway dan Bold Distressed Boxy Tee.',
+                'is_active' => true,
+                'product_slugs' => [
+                    'sptrditz-underground-subway-boxy-tee',
+                    'sptrditz-bold-distressed-boxy-tee',
+                ],
+            ],
+            [
+                'name' => 'Neon Chaos Street Fit 03',
+                'slug' => 'neon-chaos-street-fit-03',
+                'model_image' => 'campaign-image.png',
+                'description' => 'Kontras warna neon pink & electric violet untuk statement look penuh energi di malam hari.',
+                'is_active' => true,
+                'product_slugs' => [
+                    'sptrditz-stay-charged-boxy-tee',
+                    'sptrditz-wired-for-chaos-boxy-tee',
+                    'sptrditz-graffiti-pink-longsleeve',
+                ],
+            ],
+        ];
+
+        foreach ($looks as $lookData) {
+            $slugs = $lookData['product_slugs'];
+            unset($lookData['product_slugs']);
+
+            $look = Look::updateOrCreate(
+                ['slug' => $lookData['slug']],
+                $lookData
+            );
+
+            $sync = [];
+            foreach ($slugs as $idx => $pSlug) {
+                $p = $productsBySlug->get($pSlug);
+                if ($p !== null) {
+                    $sync[$p->id] = ['sort_order' => $idx];
+                }
+            }
+
+            if ($sync !== []) {
+                $look->products()->sync($sync);
+            }
         }
     }
 }

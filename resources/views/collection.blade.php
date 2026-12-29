@@ -196,6 +196,88 @@
 
     </section>
 
+    {{-- TRY THE LOOK — 3D PERSPECTIVE MODEL CAROUSEL --}}
+    @if (isset($looks) && $looks->isNotEmpty())
+        <section class="ttl-section" data-try-the-look>
+            <div class="ttl-header">
+                <div>
+                    <p class="ttl-kicker">SPTRDITZ / CURATED STYLING</p>
+                    <h2>TRY THE LOOK.</h2>
+                </div>
+
+                <div class="ttl-nav-group">
+                    <span class="ttl-counter" data-ttl-counter>01 / {{ str_pad((string) $looks->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                    <button type="button" class="ttl-nav-btn" data-ttl-prev aria-label="Look sebelumnya">←</button>
+                    <button type="button" class="ttl-nav-btn" data-ttl-next aria-label="Look berikutnya">→</button>
+                </div>
+            </div>
+
+            <div class="ttl-layout">
+                {{-- 3D DEPTH CAROUSEL --}}
+                <div class="ttl-carousel-stage" aria-label="Carousel Model Try the Look">
+                    @foreach ($looks as $look)
+                        @php
+                            $lookProductsPayload = $look->products->map(static fn ($item): array => [
+                                'id' => $item->id,
+                                'name' => $item->name,
+                                'slug' => $item->slug,
+                                'price' => (float) $item->price,
+                                'category' => $item->category ?? 'SPTRDITZ COLLECTION',
+                                'description' => $item->description ?? '',
+                                'image_url' => $item->image_url ?? '',
+                                'url' => route('products.show', $item->slug),
+                            ])->values()->all();
+                        @endphp
+
+                        <article
+                            class="ttl-slide {{ $loop->first ? 'is-active' : '' }}"
+                            tabindex="0"
+                            role="button"
+                            aria-label="Pilih {{ $look->name }}"
+                            data-ttl-slide
+                            data-look-name="{{ $look->name }}"
+                            data-look-description="{{ $look->description ?? '' }}"
+                            data-look-products='@json($lookProductsPayload)'
+                        >
+                            @if ($look->model_image_url)
+                                <img
+                                    src="{{ $look->model_image_url }}"
+                                    alt="{{ $look->name }}"
+                                    loading="lazy"
+                                    draggable="false"
+                                >
+                            @endif
+                            <div class="ttl-slide-caption">
+                                <span class="ttl-slide-code">LOOK {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                <h3 class="ttl-slide-name">{{ $look->name }}</h3>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                {{-- IN THIS LOOK SIDE PANEL --}}
+                <aside class="ttl-panel" aria-live="polite">
+                    <span class="ttl-panel-kicker">IN THIS LOOK</span>
+                    <h3 class="ttl-panel-title" data-ttl-panel-title>{{ $looks->first()->name }}</h3>
+                    <p class="ttl-panel-desc" data-ttl-panel-desc>{{ $looks->first()->description }}</p>
+
+                    <div class="ttl-items-list" data-ttl-items-list></div>
+
+                    <div class="ttl-panel-footer">
+                        <div class="ttl-total-row">
+                            <span>BUNDLE TOTAL</span>
+                            <span class="ttl-total-price" data-ttl-total>Rp0</span>
+                        </div>
+
+                        <button type="button" class="ttl-add-all-btn" data-ttl-add-all>
+                            Add Entire Look to Cart
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    @endif
+
     <section class="collection-page-cta">
 
         <p>SPTRDITZ / CONTEMPORARY FASHION</p>

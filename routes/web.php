@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminLookController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\ProductController;
+use App\Models\Look;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
@@ -39,7 +40,15 @@ Route::get('/collection', function () {
         ->latest()
         ->get();
 
-    return view('collection', compact('products'));
+    $looks = Look::query()
+        ->where('is_active', true)
+        ->with(['products' => function ($query): void {
+            $query->where('is_active', true);
+        }])
+        ->latest('id')
+        ->get();
+
+    return view('collection', compact('products', 'looks'));
 })->name('collection');
 
 Route::get('/about', function () {

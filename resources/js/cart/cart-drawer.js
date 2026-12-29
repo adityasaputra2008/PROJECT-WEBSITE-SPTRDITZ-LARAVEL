@@ -62,6 +62,48 @@ export function addItemToCart({
     window.dispatchEvent(new CustomEvent('sptrditz:cart-open'));
 }
 
+export function addMultipleItemsToCart(items = []) {
+    if (!Array.isArray(items) || items.length === 0) {
+        return;
+    }
+
+    const cart = readCart();
+
+    items.forEach((raw) => {
+        const productId = Number(raw.productId);
+        if (!productId) {
+            return;
+        }
+
+        const safeQty = Math.max(1, Number(raw.quantity) || 1);
+        const safeSize = String(raw.size || 'L').trim().toUpperCase();
+
+        const existing = cart.find(
+            (item) =>
+                Number(item.productId) === productId &&
+                String(item.size).toUpperCase() === safeSize
+        );
+
+        if (existing) {
+            existing.quantity = Math.max(1, Number(existing.quantity || 0) + safeQty);
+        } else {
+            cart.push({
+                productId,
+                productTitle: String(raw.productTitle || 'SPTRDITZ Product'),
+                productCategory: String(raw.productCategory || 'SPTRDITZ COLLECTION'),
+                productPrice: Number(raw.productPrice) || 0,
+                productImage: String(raw.productImage || ''),
+                productDescription: String(raw.productDescription || ''),
+                size: safeSize,
+                quantity: safeQty,
+            });
+        }
+    });
+
+    writeCart(cart);
+    window.dispatchEvent(new CustomEvent('sptrditz:cart-open'));
+}
+
 export function initCartDrawer() {
     const root = document.querySelector('[data-cart-drawer-root]');
     if (!root) {
@@ -433,6 +475,7 @@ export function initCartDrawer() {
         readCart,
         writeCart,
         addItemToCart,
+        addMultipleItemsToCart,
         openDrawer,
         closeDrawer,
     };
