@@ -3,6 +3,7 @@ import { initGsap } from './animations/gsap-init.js';
 import { init3dEngine } from './3d/engine.js';
 import { initHero3d } from './3d/hero-3d.js';
 import { initScrollytelling3d } from './3d/scrollytelling-3d.js';
+import { initHomeFloatingAndIg } from './3d/home-floating-ig.js';
 import { initClothingRail } from './3d/clothing-rail.js';
 import { initTryTheLook } from './3d/try-the-look.js';
 import { initShopCarousel3d } from './3d/shop-carousel-3d.js';
@@ -12,6 +13,7 @@ import { initCartDrawer } from './cart/cart-drawer.js';
 const bootInteractiveModules = () => {
     initGsap();
     initCartDrawer();
+    initHomeFloatingAndIg();
     initClothingRail();
     initTryTheLook();
     initShopCarousel3d();

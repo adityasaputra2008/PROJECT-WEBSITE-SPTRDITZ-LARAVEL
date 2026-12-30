@@ -39,4 +39,9 @@ return [
         'owner_number' => env('WHATSAPP_OWNER_NUMBER', '6281234567890'),
     ],
 
+    'instagram' => [
+        'handle' => env('INSTAGRAM_HANDLE', '@sptrditz'),
+        'url' => env('INSTAGRAM_URL', 'https://www.instagram.com/sptrditz/'),
+    ],
+
 ];

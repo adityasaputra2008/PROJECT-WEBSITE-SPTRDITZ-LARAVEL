@@ -561,7 +561,7 @@
             </div>
 
 
-            <div class="product-grid">
+            <div class="product-grid product-grid--floating" data-floating-grid>
 
                 @forelse ($products as $product)
                     @php
@@ -769,6 +769,93 @@
         </section>
 
 
+
+        <!-- =====================================================
+             INSTAGRAM FEED — HORIZONTAL CAROUSEL
+        ====================================================== -->
+
+        @php
+            $igHandle = (string) config('services.instagram.handle', '@sptrditz');
+            $igUrl = (string) config('services.instagram.url', 'https://www.instagram.com/sptrditz/');
+            $igPosts = [
+                [
+                    'image' => asset('assets/images/hero-image.webp'),
+                    'caption' => 'Brutalist concrete editorial — Drop 01 is now live.',
+                    'contain' => false,
+                ],
+                [
+                    'image' => asset('assets/products/sptrditz-cyber-chrome-blue-front.webp'),
+                    'caption' => 'Article 001 • Cyber Chrome Blue Boxy Tee 280GSM.',
+                    'contain' => true,
+                ],
+                [
+                    'image' => asset('assets/images/about-image.webp'),
+                    'caption' => 'Built from the underground. No trends, just identity.',
+                    'contain' => false,
+                ],
+                [
+                    'image' => asset('assets/images/campaign-image.webp'),
+                    'caption' => 'Flame Cyber Longsleeve — Lookbook behind the scenes.',
+                    'contain' => false,
+                ],
+                [
+                    'image' => asset('assets/images/article-001-frame.webp'),
+                    'caption' => 'A new chapter in contemporary youth streetwear.',
+                    'contain' => false,
+                ],
+                [
+                    'image' => asset('assets/products/sptrditz-wired-for-chaos-boxy-tee-front.webp'),
+                    'caption' => 'Wired For Chaos — Electric Violet edition.',
+                    'contain' => true,
+                ],
+            ];
+        @endphp
+
+        <section class="ig-feed-section" data-ig-feed>
+            <div class="ig-feed-header">
+                <div>
+                    <p class="ig-feed-kicker">{{ strtoupper($igHandle) }} • COMMUNITY &amp; ARCHIVE</p>
+                    <h2>ON INSTAGRAM.</h2>
+                </div>
+
+                <div class="ig-feed-actions">
+                    <button type="button" class="ig-nav-btn" data-ig-prev aria-label="Geser feed ke kiri">←</button>
+                    <button type="button" class="ig-nav-btn" data-ig-next aria-label="Geser feed ke kanan">→</button>
+                    <a
+                        href="{{ $igUrl }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ig-follow-btn"
+                    >
+                        <span>Follow on Instagram</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="ig-carousel-track" data-ig-track aria-label="SPTRDITZ Instagram Feed">
+                @foreach ($igPosts as $post)
+                    <a
+                        href="{{ $igUrl }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="ig-card {{ $post['contain'] ? 'ig-card--contain' : '' }}"
+                    >
+                        <img
+                            src="{{ $post['image'] }}"
+                            alt="{{ $post['caption'] }}"
+                            loading="lazy"
+                            draggable="false"
+                        >
+                        <div class="ig-card-overlay">
+                            <span class="ig-card-handle">{{ $igHandle }}</span>
+                            <p class="ig-card-caption">{{ $post['caption'] }}</p>
+                            <span class="ig-card-cta">View on Instagram ↗</span>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </section>
 
         <!-- =====================================================
              FOOTER
