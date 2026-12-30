@@ -771,6 +771,173 @@
 
 
         <!-- =====================================================
+             COLLECTION SPECS — PRODUCT COMPARISON TABLE
+        ====================================================== -->
+
+        @php
+            $compareProducts = $products
+                ->sortByDesc(static fn ($p): int => ($p->tier_label ? 2 : 0) + ($p->image_back_url ? 2 : 0) + ($p->is_new ? 1 : 0))
+                ->take(4)
+                ->values();
+
+            $resolveSpec = static function ($product, string $type): string {
+                $tags = is_array($product->material_tags) ? $product->material_tags : [];
+                $joined = strtolower(implode(' ', $tags));
+
+                return match ($type) {
+                    'fabric' => str_contains($joined, '280gsm')
+                        ? 'Heavyweight Cotton 280GSM'
+                        : (str_contains($joined, '240gsm') ? 'Combed Cotton 240GSM' : 'Premium Street Cotton'),
+                    'cutting' => str_contains($joined, 'longsleeve') || strtolower((string) $product->category) === 'longsleeves'
+                        ? 'Oversized Longsleeve Cut'
+                        : 'Boxy Drop-Shoulder Fit',
+                    'print' => match (true) {
+                        str_contains($joined, 'chrome') => 'Metallic Chrome Plastisol',
+                        str_contains($joined, 'metallic') => 'Metallic High-Density Ink',
+                        str_contains($joined, 'puff') => 'Embossed 3D Puff Print',
+                        str_contains($joined, 'halftone') => 'Halftone Plastisol HD',
+                        str_contains($joined, 'cracked') => 'Distressed Cracked Plastisol',
+                        default => 'High-Density Plastisol Print',
+                    },
+                    default => '-',
+                };
+            };
+        @endphp
+
+        @if ($compareProducts->isNotEmpty())
+            <section class="compare-section" aria-label="Perbandingan Spesifikasi Produk Unggulan">
+                <div class="compare-header">
+                    <div>
+                        <p class="compare-kicker">SPTRDITZ / COLLECTION SPECS</p>
+                        <h2>COMPARE DROP 01.</h2>
+                    </div>
+
+                    <p class="compare-sub">
+                        Bandingkan bahan gramasi kain, cutting siluet, teknik sablon, hingga ketersediaan stok
+                        antar artikel unggulan SPTRDITZ COLLECTION.
+                    </p>
+                </div>
+
+                <p class="compare-mobile-hint">← Geser tabel ke samping untuk melihat semua produk →</p>
+
+                <div class="compare-table-scroll" tabindex="0">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="compare-col-spec">Specification</th>
+                                @foreach ($compareProducts as $item)
+                                    <th scope="col" class="compare-prod-head">
+                                        <div class="compare-prod-card">
+                                            @if ($item->image_url)
+                                                <div class="compare-prod-thumb">
+                                                    <img src="{{ $item->image_url }}" alt="{{ $item->name }}" loading="lazy">
+                                                </div>
+                                            @endif
+                                            <x-product-badges :product="$item" />
+                                            <h3 class="compare-prod-name">{{ $item->name }}</h3>
+                                            <div class="price-stack">
+                                                @if ($item->has_discount)
+                                                    <div class="price-compare-row">
+                                                        <span class="price-compare">Rp{{ number_format((float) $item->compare_at_price, 0, ',', '.') }}</span>
+                                                        <span class="price-discount-badge">-{{ $item->discount_percent }}%</span>
+                                                    </div>
+                                                @endif
+                                                <span class="price-current">Rp{{ number_format((float) $item->price, 0, ',', '.') }}</span>
+                                            </div>
+                                        </div>
+                                    </th>
+                                @endforeach
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Fabric / Bahan</th>
+                                @foreach ($compareProducts as $item)
+                                    <td class="compare-val compare-val--accent">{{ $resolveSpec($item, 'fabric') }}</td>
+                                @endforeach
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Cutting / Fit</th>
+                                @foreach ($compareProducts as $item)
+                                    <td class="compare-val">{{ $resolveSpec($item, 'cutting') }}</td>
+                                @endforeach
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Teknik Sablon</th>
+                                @foreach ($compareProducts as $item)
+                                    <td class="compare-val">{{ $resolveSpec($item, 'print') }}</td>
+                                @endforeach
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Kategori &amp; Warna</th>
+                                @foreach ($compareProducts as $item)
+                                    <td class="compare-val">
+                                        {{ strtoupper((string) ($item->category ?? 'COLLECTION')) }} • {{ $item->color ?? 'Black' }}
+                                    </td>
+                                @endforeach
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Edisi / Kelas</th>
+                                @foreach ($compareProducts as $item)
+                                    <td class="compare-val">
+                                        {{ $item->tier_label ? strtoupper($item->tier_label) : 'Standard Edition' }}
+                                    </td>
+                                @endforeach
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Desain Depan / Belakang</th>
+                                @foreach ($compareProducts as $item)
+                                    <td class="compare-val {{ $item->image_back_url ? 'compare-val--ok' : '' }}">
+                                        {{ $item->image_back_url ? '✓ Full Front & Back' : 'Front Graphic' }}
+                                    </td>
+                                @endforeach
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Preview 3D / Interaktif</th>
+                                @foreach ($compareProducts as $item)
+                                    <td class="compare-val compare-val--ok">
+                                        {{ $item->model_3d_url ? '✓ 3D 360° Model (.glb)' : '✓ 3D Tilt & Flip' }}
+                                    </td>
+                                @endforeach
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Status Stok</th>
+                                @foreach ($compareProducts as $item)
+                                    @if ($item->stock <= 0)
+                                        <td class="compare-val compare-val--out">Habis (0)</td>
+                                    @elseif ($item->stock <= 5)
+                                        <td class="compare-val compare-val--warn">Stok Menipis ({{ $item->stock }})</td>
+                                    @else
+                                        <td class="compare-val compare-val--ok">Tersedia ({{ $item->stock }})</td>
+                                    @endif
+                                @endforeach
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="compare-col-spec">Aksi</th>
+                                @foreach ($compareProducts as $item)
+                                    <td>
+                                        <a href="{{ route('products.show', ['slug' => $item->slug]) }}" class="compare-cta">
+                                            Inspect Product ↗
+                                        </a>
+                                    </td>
+                                @endforeach
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        @endif
+
+        <!-- =====================================================
              INSTAGRAM FEED — HORIZONTAL CAROUSEL
         ====================================================== -->
 
