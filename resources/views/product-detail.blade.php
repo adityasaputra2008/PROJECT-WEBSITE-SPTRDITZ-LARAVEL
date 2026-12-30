@@ -58,6 +58,7 @@
                                     poster="{{ $product->image_url }}"
                                 @endif
                                 alt="{{ $product->name }} 3D Model"
+                                loading="lazy"
                                 camera-controls
                                 auto-rotate
                                 auto-rotate-delay="1200"

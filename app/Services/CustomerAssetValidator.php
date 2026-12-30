@@ -16,7 +16,7 @@ class CustomerAssetValidator
 
     private const int MAX_RECOMMENDED_IMAGE_BYTES = 512000; // 500 KB
 
-    private const int MAX_RECOMMENDED_GLB_BYTES = 5242880; // 5 MB
+    private const int MAX_RECOMMENDED_GLB_BYTES = 3145728; // 3 MB
 
     private const int MAX_ALLOWED_GLB_BYTES = 15728640; // 15 MB
 
@@ -529,7 +529,7 @@ class CustomerAssetValidator
             );
         } elseif ($fileSize > self::MAX_RECOMMENDED_GLB_BYTES) {
             $warnings[] = sprintf(
-                'Ukuran model 3D (%s: %.2f MB) melebihi target optimal 5 MB; disarankan kompresi Draco + texture WebP.',
+                'Ukuran model 3D (%s: %.2f MB) melebihi target optimal 3 MB; disarankan kompresi Draco + texture WebP.',
                 $fileName,
                 $fileSize / 1048576
             );

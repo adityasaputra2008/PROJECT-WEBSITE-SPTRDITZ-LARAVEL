@@ -245,12 +245,21 @@ export function initScrollytelling3d() {
             let backMat = null;
 
             if (modelUrl !== '') {
-                // Load real .glb flagship model when present
-                const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+                // Load real .glb flagship model with self-hosted Draco decompression
+                const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([
+                    import('three/examples/jsm/loaders/GLTFLoader.js'),
+                    import('three/examples/jsm/loaders/DRACOLoader.js'),
+                ]);
+                const dracoLoader = new DRACOLoader();
+                dracoLoader.setDecoderPath('/assets/draco/');
+
                 const loader = new GLTFLoader();
+                loader.setDRACOLoader(dracoLoader);
 
                 const gltf = await new Promise((resolve, reject) => {
                     loader.load(modelUrl, resolve, undefined, reject);
+                }).finally(() => {
+                    dracoLoader.dispose();
                 });
 
                 const rootModel = gltf.scene;
@@ -376,6 +385,10 @@ export function initScrollytelling3d() {
                 resizeTimer = window.setTimeout(resize, 140);
             });
             stageCard.classList.add('is-webgl-ready');
+            canvas.addEventListener('webglcontextlost', (event) => {
+                event.preventDefault();
+                stageCard.classList.remove('is-webgl-ready');
+            });
 
             let isVisible = true;
             let isTabVisible = !document.hidden;

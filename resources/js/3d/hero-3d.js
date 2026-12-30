@@ -257,6 +257,10 @@ export async function initHero3d() {
 
         positionLogoForViewport();
         heroSection.classList.add('is-webgl-ready');
+        canvas.addEventListener('webglcontextlost', (event) => {
+            event.preventDefault();
+            heroSection.classList.remove('is-webgl-ready');
+        });
 
         // Smooth pointer tracking
         const pointerTarget = { x: 0, y: 0 };
