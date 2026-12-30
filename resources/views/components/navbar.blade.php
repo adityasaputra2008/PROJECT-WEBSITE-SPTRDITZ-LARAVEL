@@ -3,6 +3,13 @@
      SPTRDITZ COLLECTION — SHARED NAVBAR
 ========================================================== --}}
 
+{{-- PAGE TRANSITION PROGRESS & 3D LOADING INDICATOR --}}
+<div class="page-transition-bar" data-page-transition-bar aria-hidden="true"></div>
+<div class="page-transition-pill" data-page-transition-pill role="status" aria-live="polite">
+    <span class="page-transition-spinner" aria-hidden="true"></span>
+    <span>Loading Experience</span>
+</div>
+
 <header class="navbar">
 
     {{-- LOGO --}}

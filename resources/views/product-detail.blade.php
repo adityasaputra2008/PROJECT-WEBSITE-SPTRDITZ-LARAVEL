@@ -10,7 +10,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body data-bg-theme="{{ $backgroundTheme ?? 'abstract-shader' }}">
 
 {{-- SHARED NAVBAR --}}
 @include('components.navbar')
