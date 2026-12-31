@@ -325,11 +325,11 @@
             <div class="rail-flip-scene">
                 <div class="rail-flip-card" data-rail-flip-card>
                     <div class="rail-flip-face rail-flip-face--front">
-                        <img src="" alt="" data-rail-front-img>
+                        <img alt="" data-rail-front-img>
                     </div>
 
                     <div class="rail-flip-face rail-flip-face--back">
-                        <img src="" alt="" data-rail-back-img hidden>
+                        <img alt="" data-rail-back-img hidden>
                         <div class="rail-back-fallback" data-rail-back-fallback hidden>
                             <strong>BACK VIEW COMING SOON</strong>
                             <small>Tampak belakang untuk artikel ini sedang dalam tahap finalisasi aset.</small>

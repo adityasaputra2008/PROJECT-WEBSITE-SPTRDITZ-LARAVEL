@@ -805,7 +805,7 @@
 
             <div class="shop-zoom-gallery">
                 <div class="shop-zoom-main-stage">
-                    <img src="" alt="" class="shop-zoom-main-img" data-shop-zoom-main-img>
+                    <img alt="" class="shop-zoom-main-img" data-shop-zoom-main-img>
                 </div>
 
                 <div class="shop-zoom-thumbs" data-shop-zoom-thumbs aria-label="Pilih sudut gambar"></div>

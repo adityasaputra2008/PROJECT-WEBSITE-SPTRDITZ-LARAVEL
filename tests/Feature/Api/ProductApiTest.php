@@ -112,4 +112,69 @@ class ProductApiTest extends TestCase
         $this->getJson('/api/products/hidden-product')->assertNotFound();
         $this->getJson('/api/products/non-existent-slug')->assertNotFound();
     }
+
+    public function test_index_filters_by_category_and_combines_with_has_3d_filter(): void
+    {
+        Product::query()->create([
+            'name' => 'Boxy 3D Tee',
+            'slug' => 'boxy-3d-tee',
+            'price' => 225000,
+            'category' => 'boxy-tees',
+            'model_3d' => 'models/boxy.glb',
+            'stock' => 10,
+            'is_active' => true,
+        ]);
+
+        Product::query()->create([
+            'name' => 'Boxy 2D Tee',
+            'slug' => 'boxy-2d-tee',
+            'price' => 195000,
+            'category' => 'boxy-tees',
+            'model_3d' => null,
+            'stock' => 10,
+            'is_active' => true,
+        ]);
+
+        Product::query()->create([
+            'name' => 'Longsleeve 3D',
+            'slug' => 'longsleeve-3d',
+            'price' => 265000,
+            'category' => 'longsleeves',
+            'model_3d' => 'models/ls.glb',
+            'stock' => 8,
+            'is_active' => true,
+        ]);
+
+        $this->getJson('/api/products?category=boxy-tees')
+            ->assertOk()
+            ->assertJsonCount(2, 'data');
+
+        $this->getJson('/api/products?category=boxy-tees&has_3d=1')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.slug', 'boxy-3d-tee');
+    }
+
+    public function test_show_exposes_discount_badges_and_stock_status_metadata(): void
+    {
+        Product::query()->create([
+            'name' => 'Limited Low Stock Tee',
+            'slug' => 'limited-low-stock-tee',
+            'price' => 200000,
+            'compare_at_price' => 400000,
+            'tier_label' => 'limited',
+            'is_new' => true,
+            'stock' => 3,
+            'is_active' => true,
+        ]);
+
+        $this->getJson('/api/products/limited-low-stock-tee')
+            ->assertOk()
+            ->assertJsonPath('data.has_discount', true)
+            ->assertJsonPath('data.discount_percent', 50)
+            ->assertJsonPath('data.stock_status', 'low_stock')
+            ->assertJsonPath('data.is_new', true)
+            ->assertJsonPath('data.tier_label', 'limited')
+            ->assertJsonCount(3, 'data.badges');
+    }
 }

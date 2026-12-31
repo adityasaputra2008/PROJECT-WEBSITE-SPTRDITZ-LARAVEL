@@ -26,6 +26,7 @@
     <section
         class="product-detail"
         data-product-id="{{ $product->id }}"
+        data-product-stock="{{ (int) $product->stock }}"
         data-product-name="{{ $product->name }}"
         data-product-category="{{ $product->category ?? 'SPTRDITZ COLLECTION' }}"
         data-product-price="{{ $product->price }}"
@@ -85,7 +86,6 @@
                                         >
                                     @else
                                         <img
-                                            src=""
                                             alt="{{ $product->name }}"
                                             id="product-detail-image"
                                             style="display: none;"

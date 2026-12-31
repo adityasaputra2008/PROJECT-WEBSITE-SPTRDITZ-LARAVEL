@@ -37,23 +37,23 @@
                 <span class="nav-indicator"></span>
             </a>
 
-            <a href="#products" class="nav-item">
+            <a href="{{ route('admin.products.index') }}" class="nav-item">
                 <span class="nav-icon">◇</span>
                 <span>Products</span>
                 <span class="nav-arrow">↗</span>
             </a>
 
-            <a href="#content" class="nav-item">
-                <span class="nav-icon">▤</span>
-                <span>Website Content</span>
+            <a href="{{ route('admin.looks.index') }}" class="nav-item">
+                <span class="nav-icon">✦</span>
+                <span>Try the Look</span>
                 <span class="nav-arrow">↗</span>
             </a>
 
             <div class="sidebar-section-label sidebar-section-spaced">SYSTEM</div>
 
-            <a href="#settings" class="nav-item">
+            <a href="{{ route('admin.settings.edit') }}" class="nav-item">
                 <span class="nav-icon">⚙</span>
-                <span>Settings</span>
+                <span>Theme Settings</span>
                 <span class="nav-arrow">↗</span>
             </a>
         </nav>

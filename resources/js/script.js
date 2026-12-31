@@ -114,11 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     const formatPrice = (price) => {
-        return new Intl.NumberFormat("id-ID", {
-            style: "currency",
-            currency: "IDR",
-            minimumFractionDigits: 0
-        }).format(price);
+        return "Rp" + new Intl.NumberFormat("id-ID").format(Number(price) || 0);
     };
 
     const getCart = () => {
@@ -336,6 +332,7 @@ const renderProductDetail = () => {
 
     currentProduct = {
         id: Number(data.productId),
+        stock: data.productStock !== undefined ? Number(data.productStock) : 99,
         title: data.productName,
         category: data.productCategory || "SPTRDITZ COLLECTION",
         price: Number(data.productPrice) || 0,
@@ -344,7 +341,7 @@ const renderProductDetail = () => {
     };
 
     if (productDetailCategory) {
-        productDetailCategory.textContent = currentProduct.category;
+        productDetailCategory.textContent = currentProduct.category.toUpperCase();
     }
 
     if (productDetailTitle) {
@@ -401,11 +398,15 @@ renderProductDetail();
             return;
         }
 
-        const safeValue =
-            Math.max(
-                1,
-                Number(value) || 1
-            );
+        const maxAllowed =
+            currentProduct && Number.isFinite(currentProduct.stock) && currentProduct.stock > 0
+                ? Math.min(currentProduct.stock, 99)
+                : 99;
+
+        const safeValue = Math.min(
+            maxAllowed,
+            Math.max(1, Number(value) || 1)
+        );
 
         quantityValue.textContent =
             safeValue;
@@ -552,6 +553,14 @@ renderProductDetail();
                 if (!currentProduct) {
                     showToast(
                         "PRODUCT NOT FOUND"
+                    );
+
+                    return;
+                }
+
+                if (Number(currentProduct.stock) <= 0) {
+                    showToast(
+                        "STOK PRODUK HABIS"
                     );
 
                     return;

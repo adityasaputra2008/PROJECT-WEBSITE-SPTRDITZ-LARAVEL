@@ -162,4 +162,64 @@ class AdminProductMediaUploadTest extends TestCase
         $response->assertSessionHasErrors('model_3d');
         $this->assertDatabaseMissing('products', ['name' => 'Spoofed Model Product']);
     }
+
+    public function test_admin_rejects_non_image_uploads_and_disallowed_model_extensions(): void
+    {
+        Storage::fake('public');
+        $owner = $this->createOwner();
+
+        $fakeScript = UploadedFile::fake()->createWithContent('shell.php', '<?php phpinfo(); ?>', 'text/plain');
+
+        $this->actingAs($owner)
+            ->post(route('admin.products.store'), [
+                'name' => 'Malicious Upload Product',
+                'price' => 150000,
+                'stock' => 5,
+                'image' => $fakeScript,
+                'image_back' => UploadedFile::fake()->createWithContent('bad.svg', '<svg onload=alert(1)></svg>', 'image/svg+xml'),
+                'model_3d' => UploadedFile::fake()->createWithContent('payload.exe', 'MZ...'),
+                'is_active' => '1',
+            ])
+            ->assertSessionHasErrors(['image', 'image_back', 'model_3d']);
+
+        $this->assertDatabaseMissing('products', ['name' => 'Malicious Upload Product']);
+    }
+
+    public function test_admin_rejects_truncated_glb_wrong_version_glb_and_malformed_gltf(): void
+    {
+        Storage::fake('public');
+        $owner = $this->createOwner();
+
+        // 1. Truncated .glb (< 12 bytes)
+        $this->actingAs($owner)
+            ->post(route('admin.products.store'), [
+                'name' => 'Truncated GLB',
+                'price' => 150000,
+                'stock' => 5,
+                'model_3d' => UploadedFile::fake()->createWithContent('short.glb', 'glTF'),
+            ])
+            ->assertSessionHasErrors('model_3d');
+
+        // 2. glTF version 1 .glb (must be v2)
+        $v1Glb = UploadedFile::fake()->createWithContent('v1.glb', pack('VVV', 0x46546C67, 1, 12));
+        $this->actingAs($owner)
+            ->post(route('admin.products.store'), [
+                'name' => 'Old Version GLB',
+                'price' => 150000,
+                'stock' => 5,
+                'model_3d' => $v1Glb,
+            ])
+            ->assertSessionHasErrors('model_3d');
+
+        // 3. Malformed .gltf JSON
+        $badGltf = UploadedFile::fake()->createWithContent('broken.gltf', '{invalid-json');
+        $this->actingAs($owner)
+            ->post(route('admin.products.store'), [
+                'name' => 'Malformed GLTF',
+                'price' => 150000,
+                'stock' => 5,
+                'model_3d' => $badGltf,
+            ])
+            ->assertSessionHasErrors('model_3d');
+    }
 }

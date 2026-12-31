@@ -432,8 +432,15 @@ export function initClothingRail() {
         };
 
         if (frontImg) {
-            frontImg.src = imageFront;
-            frontImg.alt = `${name} — Front View`;
+            if (imageFront !== '') {
+                frontImg.src = imageFront;
+                frontImg.alt = `${name} — Front View`;
+                frontImg.hidden = false;
+            } else {
+                frontImg.removeAttribute('src');
+                frontImg.alt = '';
+                frontImg.hidden = true;
+            }
         }
 
         if (backImg && backFallback) {
