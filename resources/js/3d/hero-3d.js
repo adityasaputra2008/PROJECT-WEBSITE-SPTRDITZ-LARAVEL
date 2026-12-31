@@ -146,7 +146,8 @@ export async function initHero3d() {
             depthWrite: false,
             depthTest: false,
         });
-        const bgMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMaterial);
+        const bgGeometry = new THREE.PlaneGeometry(2, 2);
+        const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
         bgScene.add(bgMesh);
 
         // Foreground 3D Chrome Emblem scene
@@ -257,10 +258,6 @@ export async function initHero3d() {
 
         positionLogoForViewport();
         heroSection.classList.add('is-webgl-ready');
-        canvas.addEventListener('webglcontextlost', (event) => {
-            event.preventDefault();
-            heroSection.classList.remove('is-webgl-ready');
-        });
 
         // Smooth pointer tracking
         const pointerTarget = { x: 0, y: 0 };
@@ -282,18 +279,26 @@ export async function initHero3d() {
         heroSection.addEventListener('pointermove', handlePointerMove, { passive: true });
         heroSection.addEventListener('pointerleave', handlePointerLeave);
         let resizeTimer = null;
-        window.addEventListener('resize', () => {
+        const handleResize = () => {
             window.clearTimeout(resizeTimer);
             resizeTimer = window.setTimeout(positionLogoForViewport, 140);
-        });
+        };
+        window.addEventListener('resize', handleResize);
 
-        // Pause loop automatically when off-screen or tab hidden
+        // Pause loop automatically when off-screen, tab hidden, or context lost
         let isVisible = true;
         let isTabVisible = !document.hidden;
+        let isContextLost = false;
         let rafId = null;
         const clock = new THREE.Clock();
 
         const renderFrame = () => {
+            if (isContextLost) {
+                rafId = null;
+
+                return;
+            }
+
             const elapsed = clock.getElapsedTime();
 
             pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * 0.07;
@@ -318,7 +323,7 @@ export async function initHero3d() {
             renderer.clearDepth();
             renderer.render(scene, camera);
 
-            if (!prefersReducedMotion && isVisible && isTabVisible) {
+            if (!prefersReducedMotion && isVisible && isTabVisible && !isContextLost) {
                 rafId = window.requestAnimationFrame(renderFrame);
             } else {
                 rafId = null;
@@ -326,7 +331,7 @@ export async function initHero3d() {
         };
 
         const startLoop = () => {
-            if (rafId === null && isVisible && isTabVisible) {
+            if (rafId === null && isVisible && isTabVisible && !isContextLost) {
                 clock.start();
                 rafId = window.requestAnimationFrame(renderFrame);
             }
@@ -338,6 +343,23 @@ export async function initHero3d() {
                 rafId = null;
             }
         };
+
+        const handleContextLost = (event) => {
+            event.preventDefault();
+            isContextLost = true;
+            stopLoop();
+            heroSection.classList.remove('is-webgl-ready');
+        };
+
+        const handleContextRestored = () => {
+            isContextLost = false;
+            positionLogoForViewport();
+            heroSection.classList.add('is-webgl-ready');
+            startLoop();
+        };
+
+        canvas.addEventListener('webglcontextlost', handleContextLost);
+        canvas.addEventListener('webglcontextrestored', handleContextRestored);
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -352,14 +374,39 @@ export async function initHero3d() {
         );
         observer.observe(heroSection);
 
-        document.addEventListener('visibilitychange', () => {
+        const handleVisibilityChange = () => {
             isTabVisible = !document.hidden;
             if (isTabVisible && isVisible) {
                 startLoop();
             } else {
                 stopLoop();
             }
-        });
+        };
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+
+        const disposeResources = () => {
+            stopLoop();
+            observer.disconnect();
+            window.clearTimeout(resizeTimer);
+            heroSection.removeEventListener('pointermove', handlePointerMove);
+            heroSection.removeEventListener('pointerleave', handlePointerLeave);
+            window.removeEventListener('resize', handleResize);
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            canvas.removeEventListener('webglcontextlost', handleContextLost);
+            canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+
+            meshGroup.traverse((child) => {
+                if (child.isMesh && child.geometry) {
+                    child.geometry.dispose();
+                }
+            });
+            bgGeometry.dispose();
+            bgMaterial.dispose();
+            chromeMaterial.dispose();
+            envTexture.dispose();
+            renderer.dispose();
+        };
+        window.addEventListener('pagehide', disposeResources, { once: true });
 
         // Initial render (and continuous loop if motion is allowed)
         renderFrame();

@@ -43,7 +43,7 @@ class LookApiTest extends TestCase
             'name' => 'Underground Cyber Fit 01',
             'slug' => 'underground-cyber-fit-01',
             'description' => 'Full-body brutalist street outfit.',
-            'model_image' => 'hero-image.png',
+            'model_image' => 'hero-image.webp',
             'is_active' => true,
         ]);
 

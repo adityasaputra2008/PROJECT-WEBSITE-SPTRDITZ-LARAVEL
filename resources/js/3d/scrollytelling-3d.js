@@ -177,7 +177,8 @@ export function initScrollytelling3d() {
 
             const pmrem = new THREE.PMREMGenerator(renderer);
             const roomEnv = new RoomEnvironment();
-            scene.environment = pmrem.fromScene(roomEnv, 0.04).texture;
+            const envTexture = pmrem.fromScene(roomEnv, 0.04).texture;
+            scene.environment = envTexture;
             roomEnv.dispose();
             pmrem.dispose();
 
@@ -380,22 +381,26 @@ export function initScrollytelling3d() {
 
             resize();
             let resizeTimer = null;
-            window.addEventListener('resize', () => {
+            const handleResize = () => {
                 window.clearTimeout(resizeTimer);
                 resizeTimer = window.setTimeout(resize, 140);
-            });
+            };
+            window.addEventListener('resize', handleResize);
             stageCard.classList.add('is-webgl-ready');
-            canvas.addEventListener('webglcontextlost', (event) => {
-                event.preventDefault();
-                stageCard.classList.remove('is-webgl-ready');
-            });
 
             let isVisible = true;
             let isTabVisible = !document.hidden;
+            let isContextLost = false;
             let rafId = null;
             const clock = new THREE.Clock();
 
             const renderFrame = () => {
+                if (isContextLost) {
+                    rafId = null;
+
+                    return;
+                }
+
                 const elapsed = clock.getElapsedTime();
 
                 productPivot.rotation.y = scrollState.rotationY + scrollState.spinPulse;
@@ -410,7 +415,7 @@ export function initScrollytelling3d() {
 
                 renderer.render(scene, camera);
 
-                if (isVisible && isTabVisible) {
+                if (isVisible && isTabVisible && !isContextLost) {
                     rafId = window.requestAnimationFrame(renderFrame);
                 } else {
                     rafId = null;
@@ -418,7 +423,7 @@ export function initScrollytelling3d() {
             };
 
             const startLoop = () => {
-                if (rafId === null && isVisible && isTabVisible) {
+                if (rafId === null && isVisible && isTabVisible && !isContextLost) {
                     rafId = window.requestAnimationFrame(renderFrame);
                 }
             };
@@ -429,6 +434,23 @@ export function initScrollytelling3d() {
                     rafId = null;
                 }
             };
+
+            const handleContextLost = (event) => {
+                event.preventDefault();
+                isContextLost = true;
+                stopLoop();
+                stageCard.classList.remove('is-webgl-ready');
+            };
+
+            const handleContextRestored = () => {
+                isContextLost = false;
+                resize();
+                stageCard.classList.add('is-webgl-ready');
+                startLoop();
+            };
+
+            canvas.addEventListener('webglcontextlost', handleContextLost);
+            canvas.addEventListener('webglcontextrestored', handleContextRestored);
 
             const visibilityObserver = new IntersectionObserver(
                 (entries) => {
@@ -443,14 +465,45 @@ export function initScrollytelling3d() {
             );
             visibilityObserver.observe(section);
 
-            document.addEventListener('visibilitychange', () => {
+            const handleVisibilityChange = () => {
                 isTabVisible = !document.hidden;
                 if (isTabVisible && isVisible) {
                     startLoop();
                 } else {
                     stopLoop();
                 }
-            });
+            };
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+
+            const disposeResources = () => {
+                stopLoop();
+                visibilityObserver.disconnect();
+                window.clearTimeout(resizeTimer);
+                window.removeEventListener('resize', handleResize);
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                canvas.removeEventListener('webglcontextlost', handleContextLost);
+                canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+
+                productPivot.traverse((child) => {
+                    if (child.isMesh) {
+                        child.geometry?.dispose();
+                        if (Array.isArray(child.material)) {
+                            child.material.forEach((m) => m?.dispose());
+                        } else {
+                            child.material?.dispose();
+                        }
+                    }
+                });
+                textureCache.forEach((promise) => {
+                    promise.then((tex) => tex?.dispose());
+                });
+                textureCache.clear();
+                ringGeo.dispose();
+                ringMat.dispose();
+                envTexture.dispose();
+                renderer.dispose();
+            };
+            window.addEventListener('pagehide', disposeResources, { once: true });
 
             renderFrame();
         } catch {

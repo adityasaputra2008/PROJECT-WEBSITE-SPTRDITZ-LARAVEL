@@ -227,6 +227,27 @@ class AdminProductController extends Controller
 
                 if (! is_array($decoded) || ! isset($decoded['asset']['version'])) {
                     $fail('File .gltf harus berupa dokumen JSON glTF yang valid.');
+
+                    return;
+                }
+
+                foreach (['buffers', 'images'] as $resourceKey) {
+                    if (! isset($decoded[$resourceKey]) || ! is_array($decoded[$resourceKey])) {
+                        continue;
+                    }
+
+                    foreach ($decoded[$resourceKey] as $entry) {
+                        if (! is_array($entry) || ! isset($entry['uri']) || ! is_string($entry['uri'])) {
+                            continue;
+                        }
+
+                        $uri = trim($entry['uri']);
+                        if ($uri !== '' && ! str_starts_with(strtolower($uri), 'data:')) {
+                            $fail('File .gltf harus self-contained (tanpa URI eksternal/relatif). Gunakan format .glb yang direkomendasikan.');
+
+                            return;
+                        }
+                    }
                 }
             }
         };

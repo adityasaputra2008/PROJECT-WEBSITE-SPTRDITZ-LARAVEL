@@ -6,10 +6,34 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 
 class Look extends Model
 {
+    public const int STOREFRONT_CACHE_TTL = 300;
+
+    protected static function booted(): void
+    {
+        static::saved(static fn (): null => self::flushStorefrontCache());
+        static::deleted(static fn (): null => self::flushStorefrontCache());
+    }
+
+    public static function cacheVersion(): int
+    {
+        return (int) Cache::get('storefront.looks.version', 1);
+    }
+
+    public static function flushStorefrontCache(): null
+    {
+        $nextVersion = self::cacheVersion() + 1;
+        Cache::forever('storefront.looks.version', $nextVersion);
+        Cache::forget('storefront.collection.looks');
+        Cache::forget('storefront.api.looks');
+
+        return null;
+    }
+
     protected $fillable = [
         'name',
         'slug',

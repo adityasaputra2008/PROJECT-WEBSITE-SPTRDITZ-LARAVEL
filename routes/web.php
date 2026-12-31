@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\Admin\AdminAuthController;
@@ -6,10 +5,12 @@ use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminLookController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminSettingController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProductController;
 use App\Models\Look;
 use App\Models\Product;
 use App\Models\SiteSetting;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 // ==========================================
@@ -17,16 +18,26 @@ use Illuminate\Support\Facades\Route;
 // ==========================================
 
 Route::get('/', function () {
-    $products = Product::query()
-        ->where('is_active', true)
-        ->latest()
-        ->take(8)
-        ->get();
+    $productVersion = Product::cacheVersion();
 
-    $flagshipProduct = Product::query()
-        ->where('is_active', true)
-        ->orderByRaw("CASE WHEN model_3d IS NOT NULL AND model_3d != '' THEN 0 WHEN slug = 'sptrditz-cyber-chrome-blue-boxy-tee' THEN 1 ELSE 2 END")
-        ->first();
+    $products = Cache::remember(
+        'storefront.home.products.v'.$productVersion,
+        Product::STOREFRONT_CACHE_TTL,
+        static fn () => Product::query()
+            ->where('is_active', true)
+            ->latest()
+            ->take(8)
+            ->get()
+    );
+
+    $flagshipProduct = Cache::remember(
+        'storefront.home.flagship.v'.$productVersion,
+        Product::STOREFRONT_CACHE_TTL,
+        static fn () => Product::query()
+            ->where('is_active', true)
+            ->orderByRaw("CASE WHEN model_3d IS NOT NULL AND model_3d != '' THEN 0 WHEN slug = 'sptrditz-cyber-chrome-blue-boxy-tee' THEN 1 ELSE 2 END")
+            ->first()
+    );
 
     $backgroundTheme = SiteSetting::backgroundTheme();
 
@@ -40,17 +51,28 @@ Route::get('/product-detail/{slug}', [ProductController::class, 'show'])
     ->name('products.show');
 
 Route::get('/collection', function () {
-    $products = Product::where('is_active', true)
-        ->latest()
-        ->get();
+    $products = Cache::remember(
+        'storefront.collection.products.v'.Product::cacheVersion(),
+        Product::STOREFRONT_CACHE_TTL,
+        static fn () => Product::query()
+            ->where('is_active', true)
+            ->latest()
+            ->limit(100)
+            ->get()
+    );
 
-    $looks = Look::query()
-        ->where('is_active', true)
-        ->with(['products' => function ($query): void {
-            $query->where('is_active', true);
-        }])
-        ->latest('id')
-        ->get();
+    $looks = Cache::remember(
+        'storefront.collection.looks.v'.Look::cacheVersion(),
+        Look::STOREFRONT_CACHE_TTL,
+        static fn () => Look::query()
+            ->where('is_active', true)
+            ->with(['products' => function ($query): void {
+                $query->where('is_active', true);
+            }])
+            ->latest('id')
+            ->limit(50)
+            ->get()
+    );
 
     return view('collection', compact('products', 'looks'));
 })->name('collection');
@@ -62,6 +84,10 @@ Route::get('/about', function () {
 Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
+
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');
 
 Route::get('/cart', function () {
     return view('cart');
@@ -76,7 +102,7 @@ Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])
     ->name('admin.login');
 
 Route::post('/admin/login', [AdminAuthController::class, 'login'])
-    ->middleware('throttle:5,1')
+    ->middleware('throttle:admin-login')
     ->name('admin.login.submit');
 
 // ==========================================

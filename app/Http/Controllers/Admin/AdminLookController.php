@@ -78,6 +78,7 @@ class AdminLookController extends Controller
 
         $look = Look::create($validated);
         $look->products()->sync($this->buildSyncPayload($productIds));
+        Look::flushStorefrontCache();
 
         return redirect()
             ->route('admin.looks.index')
@@ -115,6 +116,7 @@ class AdminLookController extends Controller
 
         $look->update($validated);
         $look->products()->sync($this->buildSyncPayload($productIds));
+        Look::flushStorefrontCache();
 
         return redirect()
             ->route('admin.looks.index')
