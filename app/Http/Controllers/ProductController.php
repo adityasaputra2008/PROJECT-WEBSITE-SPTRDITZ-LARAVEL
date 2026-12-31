@@ -6,23 +6,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\SiteSetting;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class ProductController extends Controller
 {
     public function index(): View
     {
-        $products = Cache::remember(
-            'storefront.shop.products.v'.Product::cacheVersion(),
-            Product::STOREFRONT_CACHE_TTL,
-            static fn () => Product::query()
-                ->where('is_active', true)
-                ->latest()
-                ->limit(100)
-                ->get()
-        );
-
+        $products = Product::cachedActiveCatalog(limit: 100);
         $backgroundTheme = SiteSetting::backgroundTheme();
 
         return view('shop', compact('products', 'backgroundTheme'));

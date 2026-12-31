@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\LookResource;
 use App\Models\Look;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\Cache;
 
 class LookApiController extends Controller
 {
@@ -17,20 +16,7 @@ class LookApiController extends Controller
      */
     public function index(): AnonymousResourceCollection
     {
-        $cacheKey = 'storefront.api.looks.v'.Look::cacheVersion();
-
-        $looks = Cache::remember(
-            $cacheKey,
-            Look::STOREFRONT_CACHE_TTL,
-            static fn () => Look::query()
-                ->where('is_active', true)
-                ->with(['products' => function ($query): void {
-                    $query->where('is_active', true);
-                }])
-                ->latest('id')
-                ->limit(50)
-                ->get()
-        );
+        $looks = Look::cachedActiveLooks(limit: 50);
 
         return LookResource::collection($looks);
     }

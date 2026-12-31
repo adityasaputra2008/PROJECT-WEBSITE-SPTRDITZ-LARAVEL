@@ -10,7 +10,6 @@ use App\Http\Controllers\ProductController;
 use App\Models\Look;
 use App\Models\Product;
 use App\Models\SiteSetting;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
 // ==========================================
@@ -18,27 +17,8 @@ use Illuminate\Support\Facades\Route;
 // ==========================================
 
 Route::get('/', function () {
-    $productVersion = Product::cacheVersion();
-
-    $products = Cache::remember(
-        'storefront.home.products.v'.$productVersion,
-        Product::STOREFRONT_CACHE_TTL,
-        static fn () => Product::query()
-            ->where('is_active', true)
-            ->latest()
-            ->take(8)
-            ->get()
-    );
-
-    $flagshipProduct = Cache::remember(
-        'storefront.home.flagship.v'.$productVersion,
-        Product::STOREFRONT_CACHE_TTL,
-        static fn () => Product::query()
-            ->where('is_active', true)
-            ->orderByRaw("CASE WHEN model_3d IS NOT NULL AND model_3d != '' THEN 0 WHEN slug = 'sptrditz-cyber-chrome-blue-boxy-tee' THEN 1 ELSE 2 END")
-            ->first()
-    );
-
+    $products = Product::cachedHomeProducts(8);
+    $flagshipProduct = Product::cachedFlagshipProduct();
     $backgroundTheme = SiteSetting::backgroundTheme();
 
     return view('home', compact('products', 'flagshipProduct', 'backgroundTheme'));
@@ -51,28 +31,8 @@ Route::get('/product-detail/{slug}', [ProductController::class, 'show'])
     ->name('products.show');
 
 Route::get('/collection', function () {
-    $products = Cache::remember(
-        'storefront.collection.products.v'.Product::cacheVersion(),
-        Product::STOREFRONT_CACHE_TTL,
-        static fn () => Product::query()
-            ->where('is_active', true)
-            ->latest()
-            ->limit(100)
-            ->get()
-    );
-
-    $looks = Cache::remember(
-        'storefront.collection.looks.v'.Look::cacheVersion(),
-        Look::STOREFRONT_CACHE_TTL,
-        static fn () => Look::query()
-            ->where('is_active', true)
-            ->with(['products' => function ($query): void {
-                $query->where('is_active', true);
-            }])
-            ->latest('id')
-            ->limit(50)
-            ->get()
-    );
+    $products = Product::cachedActiveCatalog(limit: 100);
+    $looks = Look::cachedActiveLooks(limit: 50);
 
     return view('collection', compact('products', 'looks'));
 })->name('collection');

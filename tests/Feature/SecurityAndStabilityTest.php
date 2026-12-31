@@ -179,4 +179,42 @@ class SecurityAndStabilityTest extends TestCase
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.products_count', 1);
     }
+
+    public function test_serialized_database_cache_works_with_serializable_classes_disabled(): void
+    {
+        config()->set('cache.default', 'database');
+        config()->set('cache.serializable_classes', false);
+        app('cache')->forgetDriver('database');
+
+        $product = Product::query()->create([
+            'name' => 'SPTRDITZ Serialized Cache Tee',
+            'slug' => 'sptrditz-serialized-cache-tee',
+            'price' => 225000,
+            'compare_at_price' => 450000,
+            'category' => 'boxy-tees',
+            'material_tags' => ['cotton-280gsm', 'boxy-fit'],
+            'stock' => 15,
+            'is_active' => true,
+        ]);
+
+        $look = Look::query()->create([
+            'name' => 'Serialized Cache Look',
+            'slug' => 'serialized-cache-look',
+            'is_active' => true,
+        ]);
+        $look->products()->sync([$product->id => ['sort_order' => 0]]);
+        Look::flushStorefrontCache();
+
+        // First request populates database cache; second request reads & unserializes it
+        foreach ([route('home'), route('shop'), route('collection')] as $url) {
+            $this->get($url)->assertOk()->assertSee('SPTRDITZ Serialized Cache Tee');
+            $this->get($url)->assertOk()->assertSee('SPTRDITZ Serialized Cache Tee');
+        }
+
+        $this->getJson('/api/products')->assertOk()->assertJsonPath('data.0.material_tags', ['cotton-280gsm', 'boxy-fit']);
+        $this->getJson('/api/products')->assertOk()->assertJsonPath('data.0.material_tags', ['cotton-280gsm', 'boxy-fit']);
+
+        $this->getJson('/api/looks')->assertOk()->assertJsonPath('data.0.bundle_total', 225000);
+        $this->getJson('/api/looks')->assertOk()->assertJsonPath('data.0.bundle_total', 225000);
+    }
 }

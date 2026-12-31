@@ -9,7 +9,6 @@ use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\Cache;
 
 class ProductApiController extends Controller
 {
@@ -21,28 +20,11 @@ class ProductApiController extends Controller
         $category = trim((string) $request->query('category', ''));
         $onlyWith3d = $request->boolean('has_3d');
 
-        $cacheKey = sprintf(
-            'storefront.api.products.v%d.%s.%d',
-            Product::cacheVersion(),
-            sha1(strtolower($category)),
-            $onlyWith3d ? 1 : 0
-        );
-
-        $products = Cache::remember(
-            $cacheKey,
-            Product::STOREFRONT_CACHE_TTL,
-            static fn () => Product::query()
-                ->where('is_active', true)
-                ->when($category !== '', function ($query) use ($category): void {
-                    $query->where('category', $category);
-                })
-                ->when($onlyWith3d, function ($query): void {
-                    $query->whereNotNull('model_3d')
-                        ->where('model_3d', '!=', '');
-                })
-                ->latest('id')
-                ->limit(100)
-                ->get()
+        $products = Product::cachedActiveCatalog(
+            category: $category,
+            onlyWith3d: $onlyWith3d,
+            limit: 100,
+            orderByColumn: 'id'
         );
 
         return ProductResource::collection($products);

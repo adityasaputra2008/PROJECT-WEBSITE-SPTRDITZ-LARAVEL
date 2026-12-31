@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Facades\Cache;
@@ -35,6 +36,99 @@ class Product extends Model
         Look::flushStorefrontCache();
 
         return null;
+    }
+
+    /**
+     * Fetch cached active products for Home (stored as plain arrays for Laravel 13 safe deserialization).
+     *
+     * @return EloquentCollection<int, self>
+     */
+    public static function cachedHomeProducts(int $limit = 8): EloquentCollection
+    {
+        /** @var array<int, array<string, mixed>> $rows */
+        $rows = Cache::remember(
+            sprintf('storefront.home.products.arr.v%d.%d', self::cacheVersion(), $limit),
+            self::STOREFRONT_CACHE_TTL,
+            static fn (): array => self::query()
+                ->where('is_active', true)
+                ->latest()
+                ->take($limit)
+                ->get()
+                ->map(static fn (self $product): array => $product->getAttributes())
+                ->all()
+        );
+
+        return self::hydrate($rows);
+    }
+
+    /**
+     * Fetch cached flagship Drop 01 product for Home 3D scrollytelling.
+     */
+    public static function cachedFlagshipProduct(): ?self
+    {
+        /** @var array<string, mixed>|null $attributes */
+        $attributes = Cache::remember(
+            'storefront.home.flagship.arr.v'.self::cacheVersion(),
+            self::STOREFRONT_CACHE_TTL,
+            static function (): ?array {
+                $flagship = self::query()
+                    ->where('is_active', true)
+                    ->orderByRaw("CASE WHEN model_3d IS NOT NULL AND model_3d != '' THEN 0 WHEN slug = 'sptrditz-cyber-chrome-blue-boxy-tee' THEN 1 ELSE 2 END")
+                    ->first();
+
+                return $flagship?->getAttributes();
+            }
+        );
+
+        if (! is_array($attributes)) {
+            return null;
+        }
+
+        return self::hydrate([$attributes])->first();
+    }
+
+    /**
+     * Fetch cached active catalog products with optional category and 3D filters.
+     *
+     * @return EloquentCollection<int, self>
+     */
+    public static function cachedActiveCatalog(
+        string $category = '',
+        bool $onlyWith3d = false,
+        int $limit = 100,
+        string $orderByColumn = 'created_at'
+    ): EloquentCollection {
+        $safeOrderColumn = in_array($orderByColumn, ['id', 'created_at'], true) ? $orderByColumn : 'created_at';
+        $cacheKey = sprintf(
+            'storefront.catalog.arr.v%d.%s.%d.%d.%s',
+            self::cacheVersion(),
+            sha1(strtolower($category)),
+            $onlyWith3d ? 1 : 0,
+            $limit,
+            $safeOrderColumn
+        );
+
+        /** @var array<int, array<string, mixed>> $rows */
+        $rows = Cache::remember(
+            $cacheKey,
+            self::STOREFRONT_CACHE_TTL,
+            static fn (): array => self::query()
+                ->where('is_active', true)
+                ->when($category !== '', static function ($query) use ($category): void {
+                    $query->where('category', $category);
+                })
+                ->when($onlyWith3d, static function ($query): void {
+                    $query->whereNotNull('model_3d')
+                        ->where('model_3d', '!=', '');
+                })
+                ->latest($safeOrderColumn)
+                ->limit($limit)
+                ->get()
+                ->map(static fn (self $product): array => $product->getAttributes())
+                ->all()
+        );
+
+        return self::hydrate($rows);
     }
 
     protected $fillable = [
