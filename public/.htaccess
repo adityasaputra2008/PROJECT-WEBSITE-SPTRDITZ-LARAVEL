@@ -1,9 +1,67 @@
+# =====================================================================
+# SPTRDITZ COLLECTION — Apache / LiteSpeed / cPanel Production Config
+# =====================================================================
+
+# 1. Explicit 3D, WebAssembly (Draco), and Modern Image MIME Types
+<IfModule mod_mime.c>
+    AddType model/gltf-binary .glb
+    AddType model/gltf+json .gltf
+    AddType application/wasm .wasm
+    AddType image/webp .webp
+    AddType image/svg+xml .svg
+</IfModule>
+
+# 2. PHP Upload Limits for mod_php (PHP-FPM / CGI reads public/.user.ini)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 25M
+    php_value post_max_size 30M
+    php_value max_execution_time 120
+    php_value memory_limit 256M
+</IfModule>
+
+# 3. Gzip Compression for 3D Assets, WASM, JS, CSS, and SVG
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml model/gltf-binary model/gltf+json application/wasm
+</IfModule>
+
+# 4. Long-Lived Static Asset Caching (Vite hashed build, WebP, GLB, WASM)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/svg+xml "access plus 6 months"
+    ExpiresByType model/gltf-binary "access plus 6 months"
+    ExpiresByType model/gltf+json "access plus 6 months"
+    ExpiresByType application/wasm "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# 5. Prevent Direct Access to Sensitive Files & Hidden Dotfiles
+<FilesMatch "^\.(env|git|htaccess|user\.ini)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
+
+    # Block direct execution of uploaded PHP files inside storage/ or assets/
+    RewriteRule ^(storage|assets)/.*\.(php|phtml|phar)$ - [F,L,NC]
+
+    # Force HTTPS on live production domains (skipped on localhost, 127.0.0.1, *.test, *.local)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP_HOST} !\.(test|local)(:[0-9]+)?$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .

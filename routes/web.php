@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminLookController;
@@ -7,22 +9,15 @@ use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AdminSettingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProductController;
-use App\Models\Look;
-use App\Models\Product;
-use App\Models\SiteSetting;
+use App\Http\Controllers\StorefrontController;
 use Illuminate\Support\Facades\Route;
 
 // ==========================================
-// HALAMAN WEBSITE
+// HALAMAN WEBSITE (100% Route-Cacheable)
 // ==========================================
 
-Route::get('/', function () {
-    $products = Product::cachedHomeProducts(8);
-    $flagshipProduct = Product::cachedFlagshipProduct();
-    $backgroundTheme = SiteSetting::backgroundTheme();
-
-    return view('home', compact('products', 'flagshipProduct', 'backgroundTheme'));
-})->name('home');
+Route::get('/', [StorefrontController::class, 'home'])
+    ->name('home');
 
 Route::get('/shop', [ProductController::class, 'index'])
     ->name('shop');
@@ -30,28 +25,21 @@ Route::get('/shop', [ProductController::class, 'index'])
 Route::get('/product-detail/{slug}', [ProductController::class, 'show'])
     ->name('products.show');
 
-Route::get('/collection', function () {
-    $products = Product::cachedActiveCatalog(limit: 100);
-    $looks = Look::cachedActiveLooks(limit: 50);
+Route::get('/collection', [StorefrontController::class, 'collection'])
+    ->name('collection');
 
-    return view('collection', compact('products', 'looks'));
-})->name('collection');
+Route::get('/about', [StorefrontController::class, 'about'])
+    ->name('about');
 
-Route::get('/about', function () {
-    return view('about');
-})->name('about');
-
-Route::get('/contact', function () {
-    return view('contact');
-})->name('contact');
+Route::get('/contact', [StorefrontController::class, 'contact'])
+    ->name('contact');
 
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:contact')
     ->name('contact.store');
 
-Route::get('/cart', function () {
-    return view('cart');
-})->name('cart');
+Route::get('/cart', [StorefrontController::class, 'cart'])
+    ->name('cart');
 
 // ==========================================
 // SPTRDITZ COLLECTION — ADMIN PANEL
@@ -72,7 +60,7 @@ Route::post('/admin/login', [AdminAuthController::class, 'login'])
 Route::prefix('admin')
     ->name('admin.')
     ->middleware('owner')
-    ->group(function () {
+    ->group(function (): void {
 
         // Dashboard Admin
         Route::get('/', [AdminDashboardController::class, 'index'])
@@ -82,27 +70,21 @@ Route::prefix('admin')
         // MANAJEMEN PRODUK — CRUD
         // ==========================================
 
-        // Menampilkan daftar produk
         Route::get('/products', [AdminProductController::class, 'index'])
             ->name('products.index');
 
-        // Menampilkan form tambah produk
         Route::get('/products/create', [AdminProductController::class, 'create'])
             ->name('products.create');
 
-        // Menyimpan produk baru
         Route::post('/products', [AdminProductController::class, 'store'])
             ->name('products.store');
 
-        // Menampilkan form edit produk
         Route::get('/products/{product}/edit', [AdminProductController::class, 'edit'])
             ->name('products.edit');
 
-        // Memperbarui produk
         Route::put('/products/{product}', [AdminProductController::class, 'update'])
             ->name('products.update');
 
-        // Menghapus produk
         Route::delete('/products/{product}', [AdminProductController::class, 'destroy'])
             ->name('products.destroy');
 
